@@ -1,0 +1,223 @@
+% Proposed replacement for math/INTERIOR_THEOREM.tex.
+% Mathematical audit: 2 November 2026. Numerical separator hypothesis remains
+% an explicit interface; this file does not certify that hypothesis by itself.
+\section{Propagation of real zeros in the compact interior}
+\label{sec:interior}
+
+The argument below permits multiple zeros at the initial time. Increasing
+the parameter means evolution by $\partial_t F=-\partial_z^2F$ throughout
+this section; this sign convention is essential.
+
+\begin{lemma}[Local splitting at a real zero]\label{lem:local-heat-splitting}
+Let $F$ be jointly holomorphic near $(t_0,x_0)\in\mathbb R^2$, satisfy
+$\partial_tF=-\partial_z^2F$, and be real-type for real $t$. Suppose
+$F(t_0,\cdot)$ has a zero of finite multiplicity $m\ge1$ at $x_0$.
+In a sufficiently small fixed disk about $x_0$, every zero of
+$F(t_0+h,\cdot)$ is real and simple for all sufficiently small $h>0$.
+There are exactly $m$ such zeros, counted with multiplicity. If $m\ge2$,
+then $F(t_0-h,\cdot)$ has a nonreal zero approaching $x_0$ for every
+sufficiently small $h>0$.
+\end{lemma}
+
+\begin{proof}
+Write $c=\partial_z^mF(t_0,x_0)/m!\ne0$. The differential equation gives
+\[
+ \partial_t^j\partial_z^k F(t_0,x_0)
+       =(-1)^j\partial_z^{2j+k}F(t_0,x_0).
+\]
+Consequently the joint Taylor coefficient of
+$(t-t_0)^j(z-x_0)^k$ vanishes whenever $2j+k<m$.
+For a real parameter $s>0$, substitute
+$(t,z)=(t_0\pm s^2,x_0+sw)$. The resulting holomorphic functions of
+$(s,w)$ are divisible by $s^m$. Their quotients extend holomorphically
+to $s=0$, locally uniformly for $w$ in the complex plane, and satisfy
+\begin{align}
+ s^{-m}F(t_0+s^2,x_0+sw)&=cP_m(w)+O(s),\label{eq:hermite-forward}\\
+ s^{-m}F(t_0-s^2,x_0+sw)&=cQ_m(w)+O(s),\label{eq:hermite-backward}
+\end{align}
+uniformly on every compact $w$-set. Here
+\[
+ P_m(w)=\sum_{j=0}^{\lfloor m/2\rfloor}
+ \frac{(-1)^j m!}{j!(m-2j)!}w^{m-2j},\qquad
+ Q_m(w)=\sum_{j=0}^{\lfloor m/2\rfloor}
+ \frac{m!}{j!(m-2j)!}w^{m-2j}=i^{-m}P_m(iw).
+\]
+This substitution also proves the uniform error assertion: on a compact
+$w$-set, the quotient is holomorphic for $|s|$ sufficiently small, and its
+Taylor series at $s=0$ has the displayed constant term.
+
+The polynomial $P_m$ is monic and has $m$ distinct real roots. A short
+self-contained proof follows from its generating function
+\[
+ \sum_{m\ge0}P_m(w)\frac{u^m}{m!}=e^{uw-u^2}
+       =e^{w^2/4}e^{-(w-2u)^2/4}.
+\]
+Thus
+\[
+ P_m(w)=(-2)^m e^{w^2/4}
+            \frac{d^m}{dw^m}e^{-w^2/4}.
+\]
+For every real polynomial $q$ of degree less than $m$, integration by parts
+$m$ times, with all boundary terms zero, gives
+\[
+ \int_{\mathbb R}P_m(w)q(w)e^{-w^2/4}\,dw=0.
+\]
+If $P_m$ had fewer than $m$ distinct real roots of odd multiplicity, take
+$q$ to be the product of the corresponding linear factors. The product
+$P_mq$ then has constant sign on $\mathbb R$ and is not identically zero,
+contradicting this identity. Hence all $m$ roots are real and simple.
+Parity makes the roots symmetric about zero. For $m\ge2$, at least one
+pair is nonzero, so $Q_m$ has a nonreal pair of simple roots; its roots
+are purely imaginary, with a possible root at zero when $m$ is odd.
+
+Choose disjoint disks centred at the real roots of $P_m$. Each disk is
+invariant under complex conjugation. Rouch\'e's theorem and
+\eqref{eq:hermite-forward} put exactly one zero, counted with multiplicity,
+in each of their images under $w\mapsto x_0+sw$, for every sufficiently
+small $s>0$. Real-type symmetry forces this unique zero to be real; its
+count one implies simplicity. Separately, choose a fixed disk about
+$x_0$ containing no other zero of $F(t_0,\cdot)$ and no zero on its
+boundary. Rouch\'e's theorem on this fixed boundary gives exactly $m$
+zeros at nearby times. For small $s$, all the scaled disks lie inside it,
+so their $m$ zeros exhaust the cluster.
+
+For $m\ge2$, apply \eqref{eq:hermite-backward} on a disk about a nonreal
+root of $Q_m$ whose closure misses the real axis. Its image contains a
+nonreal zero of $F(t_0-s^2,\cdot)$ for every sufficiently small $s>0$.
+Its distance from $x_0$ tends to zero. This proves the lemma with $h=s^2$.
+\end{proof}
+
+\begin{theorem}[Compact interior propagation]\label{thm:compact-interior}
+Let $T,X,Y>0$ and
+\[
+ \Omega=\{z:|\Re z|<X,\ |\Im z|<Y\}.
+\]
+Suppose $F$ is jointly holomorphic on a complex neighbourhood of
+$[0,T]\times\overline\Omega$, satisfies
+$\partial_tF=-\partial_z^2F$, and is real-type for real $t$.
+Assume
+\[
+ F(t,z)\ne0\quad(0\le t\le T,\ z\in\partial\Omega),
+\]
+and that every zero of $F(0,\cdot)$ in $\Omega$ is real.
+Then every zero of $F(t,\cdot)$ in $\Omega$ is real and simple for
+$0<t\le T$. No hypothesis of initial simplicity is required.
+\end{theorem}
+
+\begin{proof}
+The boundary condition excludes the identically zero function at every
+time. It also gives a positive minimum of $|F|$ on the compact set
+$[0,T]\times\partial\Omega$. By the argument principle the number $M$
+of zeros in $\Omega$, counted with multiplicity, is finite and independent
+of $t$.
+
+At any time, take small disjoint disks about the finitely many interior
+zeros, with closures in $\Omega$ and no zeros on their boundaries. The
+closed complement in $\overline\Omega$ is zero-free. Uniform continuity
+on this complement and Rouch\'e's theorem on the disk boundaries show
+that, at all sufficiently nearby times, each disk contains the same
+number of zeros and there are no other zeros in $\overline\Omega$.
+This supplies the required continuity of clusters without labelling
+individual zero trajectories.
+
+If $M=0$ there is nothing to prove. Otherwise apply
+Lemma~\ref{lem:local-heat-splitting} to the finitely many initial zeros.
+Together with the preceding compact-complement argument, this shows
+that all interior zeros are real and simple on some interval $0<t\le d$.
+
+Let $\tau$ be the supremum of the numbers $v\in[d,T]$ for which this
+property holds at every $0<t\le v$. The assertion is already proved if
+$d\ge T$. Otherwise $0<\tau\le T$. Every zero at time $\tau$ is real:
+an off-real zero would persist in a disk missing the real axis at times
+just below $\tau$, which is impossible. No such zero can be multiple,
+because the backward part of Lemma~\ref{lem:local-heat-splitting} would
+produce a nonreal zero at every sufficiently close earlier time. These
+earlier zeros remain in $\Omega$ since their limiting zero is interior.
+
+All zeros at $\tau$ are therefore real and simple. The cluster-continuity
+argument now uses conjugation-invariant disks containing one zero each,
+so it preserves reality and simplicity for a neighbourhood of $\tau$.
+If $\tau<T$ this contradicts the definition of $\tau$; if $\tau=T$ it
+also proves the result at the final endpoint. Thus the conclusion holds
+on the whole claimed interval.
+\end{proof}
+
+\subsection{Application to the Riemann $\xi$ flow}
+Use
+\[
+ H_t(z)=\int_0^\infty e^{tu^2}\Phi(u)\cos(zu)\,du,
+ \qquad H_0(z)=\frac18\xi\left(\frac{1+iz}{2}\right).
+\]
+The super-exponential decay of $\Phi$ makes the integral and all its
+parameter derivatives locally uniformly convergent in $(t,z)\in\mathbb C^2$.
+Thus $H$ is jointly entire, is even and real-type when $t$ is real, and
+satisfies $\partial_tH_t=-\partial_z^2H_t$.
+
+The initial critical strip for $\xi$, together with de Bruijn's strip
+theorem in the form \cite[Theorem~3.2]{Polymath2019}, gives
+\[
+ H_t(z)=0,\ t\ge0
+ \quad\Longrightarrow\quad
+ |\Im z|\le\sqrt{\max(1-2t,0)}\le1.
+\]
+Only the final coarse inequality is needed below. At $t=0$ it follows
+directly from the critical strip; for $t>0$ it follows by applying the
+cited theorem at initial time zero and using conjugation symmetry.
+
+Set
+\[
+ b=\frac15,\qquad X=6000000185827,\qquad Y=2.
+\]
+The separator hypothesis required here is exactly
+\begin{equation}\label{eq:closed-physical-separator}
+ H_t(X+iy)\ne0
+ \qquad(0\le t\le b,\ 0\le y\le1).
+\end{equation}
+Every endpoint in this statement is included. A certified nonzero value
+of $H_t/B_t$ implies \eqref{eq:closed-physical-separator} provided that
+the actual normalising factor $B_t$ is nonzero on this domain.
+
+Conjugation reflects \eqref{eq:closed-physical-separator} across the real
+axis, and evenness supplies the side $\Re z=-X$. The strip bound excludes
+zeros on the remaining portions of both vertical sides, where
+$1<|\Im z|\le2$, and on the horizontal sides $\Im z=\pm2$.
+This proves the full closed-rectangle boundary condition, including all
+corners, for every $t\in[0,b]$.
+
+The affine zero-coordinate map is
+\[
+ \rho=\beta+i\gamma\quad\longmapsto\quad
+ z=2\gamma+i(1-2\beta).
+\]
+It preserves multiplicities. Platt--Trudgian's exact finite-RH result
+\cite[Theorem~1]{PlattTrudgian2021} reaches height
+$T_{\rm PT}=3000175332800$, and
+\[
+ T_{\rm PT}-\frac X2=\frac{350479773}{2}>0.
+\]
+Hence every initial zero with $0<|\Re z|\le X$ is real, using the
+conjugation symmetry of zeta for negative ordinates. There is no initial
+zero with $\Re z=0$: for real $y$,
+$H_0(iy)=\int_0^\infty\Phi(u)\cosh(yu)\,du>0$.
+Indeed every term of $\Phi(u)$ for $u\ge0$ equals
+$\pi n^2e^{5u}(2\pi n^2e^{4u}-3)e^{-\pi n^2e^{4u}}>0$.
+The exact finite-height endpoint is needed; the rounded height in the
+title of the cited paper would be slightly smaller than $X/2$.
+
+\begin{corollary}[Physical finite interior]\label{cor:physical-interior}
+If \eqref{eq:closed-physical-separator} holds, every zero of $H_t$ with
+$|\Re z|\le X$ is real and simple for $0<t\le1/5$. There are no zeros
+at either vertical endpoint $\Re z=\pm X$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:compact-interior} with $F=H$, $T=1/5$ and $Y=2$.
+The strip bound places every zero with $|\Re z|<X$ inside that rectangle.
+The closed vertical endpoints are zero-free by the separator and strip
+arguments just given.
+\end{proof}
+
+This corollary consumes the physical separator, not merely the polynomial
+moment certificate. Its application therefore requires the complete
+separator error budget and the $t=0$ limit of the chosen normalisation.
+It consumes neither the $0.1732$ certificate nor the global starting
+bound. The latter enters only the global assembly.

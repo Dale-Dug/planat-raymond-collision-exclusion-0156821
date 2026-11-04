@@ -1,0 +1,36 @@
+{
+  "scientific_core": {
+    "origin": "frozen v0.3 44-file scientific inventory",
+    "modified": false,
+    "inventory": "CORE_INPUT_HASHES.json"
+  },
+  "paper": {
+    "origin": "Michel Planat v0.6 as received",
+    "archive_sha256": "c0a646f3c9f4c519d0b93545be25ea5340d4819d7ff6095840aa65aaa2d766b5",
+    "pdfs_and_tex_modified": false,
+    "identity": "PAPER_IDENTITY.json"
+  },
+  "checks": {
+    "origin": "four v0.3 interface checkers and their existing binding helper; previously tested 4 November integrity helper",
+    "modified_in_this_handoff": false
+  },
+  "reproduce.py": {
+    "origin": "previously fully executed focused wrapper",
+    "modified_in_this_handoff": false
+  },
+  "diagnostics": {
+    "origin": "previously executed direct Arb check of the v0.6 Gram ceiling",
+    "main_theorem_input": false
+  },
+  "reference_outputs": {
+    "origin": "successful complete 4 November focused replay",
+    "modified": false,
+    "manifest": "FOCUSED_OUTPUT_MANIFEST.json"
+  },
+  "manuscript_alias": {
+    "path": "core/proof/proof_manuscript.tex",
+    "original": "arxiv_source/ms.tex",
+    "byte_identical": true
+  },
+  "scope": "Only the joint 0.156821 paper and its requested reproducibility material. No alternative manuscript revision or unrelated research."
+}

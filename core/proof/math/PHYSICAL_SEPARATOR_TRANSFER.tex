@@ -1,0 +1,235 @@
+\section{A stationary nonvanishing separator on the initial time band}\label{sec:separator}
+
+The stationary-separator architecture draws on the pinned computational
+record \cite{MosaicAssembly}. This section supplies the physical
+transfer for the independently reconstructed moments used here.
+
+Set
+\[
+ \begin{gathered}
+ X=6000000185827,\quad N=690988,\quad n_0=N/2,\quad T=1/5,\\
+ Q=X/(4\pi),\quad L=\log Q,\quad \ell=\log n_0.
+ \end{gathered}
+\]
+The following is a direct application of Polymath's explicit Theorem 1.3,
+equations (20)--(24), with the error bounds retained uniformly.  Its time
+parameter is within the published domain $0<t\le1/2$; no unpublished
+starting bound is involved.
+
+For $0\le y\le1$ write $s=(1-y+iX)/2$, $h=1-s$ and
+\[
+ \alpha(w)=\frac1{2w}+\frac1{w-1}+\frac12\Log\frac{w}{2\pi},
+ \qquad \gamma=\frac{M_t(s)}{M_t(h)},\qquad B_t=M_t(h).
+\]
+Here the elementary prefactor is explicitly
+\[
+ M_0(w)=\frac{\sqrt{2\pi}}{16}w(w-1)
+ \exp\left[-\frac w2\log\pi+
+ \left(\frac w2-\frac12\right)\Log\frac w2-\frac w2\right],
+ \qquad M_t(w)=M_0(w)e^{t\alpha(w)^2/4}.
+\]
+All logarithms are their principal branches.  The arguments stay off the cuts,
+and $B_t\ne0$: $\Im h=-X/2\ne0$ makes $h(h-1)$ nonzero, and every remaining
+factor in $M_t(h)$ is a nonzero constant or exponential.  Since
+$s(s-1)=h(h-1)$ exactly, cancellation gives the formula used in the code,
+\[
+ \gamma=\exp\left[-\frac{s-h}{2}(\log\pi+1)
+ +\left(\frac s2-\frac12\right)\Log\frac s2
+ -\left(\frac h2-\frac12\right)\Log\frac h2
+ +\frac t4\bigl(\alpha(s)^2-\alpha(h)^2\bigr)\right].
+\]
+
+Define
+\[
+ D_t(w)=\sum_{n=1}^{N}e^{t(\log n)^2/4}n^{-w-t\alpha(w)/2},
+ \qquad f_t=D_t(h)+\gamma D_t(s).
+\]
+To identify this with the published finite model, let
+$s_*=h+t\alpha(h)/2$ and
+$\kappa=t(\alpha(s)-\alpha(\overline h))/2$.  Then
+$\overline{s_*}+\kappa-y=s+t\alpha(s)/2$ exactly.  Thus the second
+published chirality is precisely $D_t(s)$; no conjugation or heat-phase
+correction is dropped.
+
+The exact natural-index gates
+\[
+ N^2<Q,\qquad Q+T/16<(N+1)^2
+\]
+hold with respective lower margins exceeding $427919$ and $954057$.
+Thus the same $N$ is the natural index on the entire closed time interval.
+
+\subsection{Exact polynomial reconstruction and its truncation}
+
+Put $\theta=(2X+1)/4$ and $L_n=\log(n/n_0)$.  The fresh Acb source bank
+contains enclosures for the exact sums
+\[
+ S_k=\sum_{n=1}^{N}n^{-1/2}e^{i\theta\log n}L_n^k,
+ \qquad 0\le k\le183.
+\]
+With $C_{e,j}=S_{e+2j}/(e!j!4^j)$ define
+\[
+ P_t(z)=\sum_{e=0}^{61}\sum_{j=0}^{61}C_{e,j}z^e t^j.
+\]
+Let
+\[
+ b_{\rm sep}=-y/2-i/4-t\alpha(h)/2,\qquad
+ a_{\rm sep}=y/2-i/4-t\alpha(\overline s)/2,
+\]
+\[
+ \widetilde B=e^{(b_{\rm sep}+t\ell/4)\ell}P_t(b_{\rm sep}+t\ell/2),\qquad
+ \widetilde A=e^{(a_{\rm sep}+t\ell/4)\ell}P_t(a_{\rm sep}+t\ell/2),\qquad
+ \widetilde f=\widetilde B+\gamma\overline{\widetilde A}.
+\]
+These identities are obtained by writing $\log n=\ell+L_n$ in each chirality.
+The quarter shift is exactly $X/2-\theta=-1/4$.  Replacing each truncated
+series by its full exponential series recovers $D_t(h)$ and
+$D_t(\overline s)$ exactly; conjugation supplies $D_t(s)$.
+
+Whole-domain Arb evaluation proves
+\[
+ |a_{\rm sep}+t\ell/2|<2/3,\quad |b_{\rm sep}+t\ell/2|<2/3,\quad
+ \Re\alpha(h)/2>\ell/4,\quad\Re\alpha(\overline s)/2>\ell/4.
+\]
+Thus the two external factors have moduli at most $\sqrt{n_0}$ and $1$,
+respectively.  Published equation (20) gives
+$|\gamma|\le e^{y/50}Q^{-y/2}\le1$, since $L/2>1/50$.
+Also $|L_n|\le\ell$ for every integer $1\le n\le2n_0$.
+
+For $T_{61}(u)=\sum_{j=0}^{61}u^j/j!$, the elementary exponential
+remainder and $|T_{61}(u)|\le e^{|u|}$ give
+\[
+ |e^{u+v}-T_{61}(u)T_{61}(v)|
+ \le e^{|u|+|v|}\frac{|u|^{62}+|v|^{62}}{62!}.
+\]
+Using $U=2\ell/3$, $V=T\ell^2/4$ and $n^{-1/2}\le1$ therefore yields
+\[
+ |f_t-\widetilde f_t|\le E_T
+ :=N(1+\sqrt{n_0})e^{U+V}\frac{U^{62}+V^{62}}{62!}
+ <9.811176\,10^{-13}.
+\]
+All moment and coefficient enclosure radii are already retained by the
+whole-box Acb evaluation; this is a separate Taylor truncation charge.
+
+\subsection{Published approximation charges, uniformly in $t,y$}
+
+Define the exact positive parameters
+\[
+ \delta=\frac{T(1+8/X^2)}{2X^2},\qquad
+ k=\frac{T}{2(X-6)},\qquad
+ u=\frac{T^2L^2/16+313/500}{X-333/50}.
+\]
+Published equation (21) bounds the real saddle exponent from below by
+$(1+y)/2+tL/4-\delta$: the positive part of
+$1-3y+4y(1+y)/X^2$ is at most $1+8/X^2$ on $[0,1]$.
+The coefficient factor
+$e^{t((\log n)^2-L\log n)/4}$ is at most one.  Equations (20) and (22),
+together with $n\le N\le\sqrt Q$, bound the second-to-first chirality factor
+by $e^{1/50+k\log N}$.  Since
+$0\le\log(Q/n^2)\le L$ and $\sum_{n\le N}n^{-1/2}\le2\sqrt N$,
+equation (23) gives
+\[
+ e_A+e_B\le E_{AB}:=
+ 2\sqrt N\bigl(1+e^{1/50+k\log N}\bigr)
+ e^{\delta\log N}\operatorname{expm1}(u)
+ <1.362431\,10^{-9}.
+\]
+Dropping only nonpositive exponents in equation (24), and using
+$3^y+3^{-y}\le4$, gives
+\[
+ e_{C,0}\le E_C:=Q^{-1/4}
+ \exp\left\{\frac{(31/25)4}{N-1/8}
+ +\frac{3\sqrt{L^2+(\pi/2)^2}+261/25}{X-12}\right\}
+ <0.001203005928212.
+\]
+All denominators are positive.  Every time-dependent upper envelope uses
+$T=1/5$, not the earlier $3/16$.  Fresh 256-bit Arb evaluation proves
+\[
+ E_T+E_{AB}+E_C
+ <0.001203007291623<1/800.
+\]
+The approximation theorem is stated for positive $t$.  The fixed-$N$ model,
+$H_t$ and the nonzero prefactor are continuous as $t\downarrow0$.  The common
+uniform error bound therefore extends to $t=0$ as a non-strict error
+inequality, which suffices for the strict final reserve.
+
+\subsection{New closed-box witness and conclusion}
+
+The fresh certificate covers every point of
+$[0,1/5]\times[0,1]$ with $17385$ closed rectangles, obtained from $10250$
+exact rational seeds by $7135$ exact bisections.  Every whole-box ball
+lower bound is strictly above $1/100$, with common valid floor
+\[
+ |\widetilde f_t(X+iy)|>0.0100458444330390.
+\]
+The largest depth is two.  A separate rational geometry check verifies
+parent containment, exact area, absence of positive-area overlaps and all
+seed cells; finite closedness includes seams and corners.
+For each closed rectangle $R=I_t\times I_y$ (both intervals have
+rational endpoints), the certification program forms an Acb enclosure
+\[
+ \mathcal F(R)=\widetilde B(I_t,I_y)
+       +\gamma(I_t,I_y)\,\overline{\widetilde A(I_t,I_y)}
+       \quad\text{with}\quad
+ \{\widetilde f_t(X+iy):(t,y)\in R\}\subseteq\mathcal F(R),
+\]
+using the 184 complex moment enclosures, and accepts $R$ only if
+\[
+ \boxed{\operatorname{dist}(0,\mathcal F(R))
+       \ge \operatorname{abs\_lower}(\mathcal F(R))>\frac1{100}.}
+                                                        \tag{SR}
+\]
+The program uses the rectangular interval substitutions $I_t,I_y$
+\emph{throughout} its evaluation and calls the direct Acb
+\texttt{abs\_lower()} method; it does not sample only the vertices or
+centres. Its final CSV records the rational rectangle and outward
+lower bound, while the separate geometry checker verifies the exact
+closed cover. This makes the universal meaning of every reported
+$17385$-rectangle assertion explicit.  The previously
+uncovered strip $3/16\le t\le1/5$ has $732$ final rectangles.
+
+Subtracting the error charges proves
+\[
+ \boxed{\left|\frac{H_t(X+iy)}{B_t(X+iy)}\right|
+ >0.0088428371414166>\frac7{800}}
+ \qquad(0\le t\le1/5,\ 0\le y\le1).
+\]
+Because $B_t$ is nonzero, evenness and conjugation supply both stationary
+vertical boundaries, for every $-1\le y\le1$.  Together with finite RH
+initialisation and Theorem~\ref{thm:compact-interior}, this proves that all
+zeros with $|\Re z|\le X$ are real and simple for every $0<t\le1/5$.
+
+Platt--Trudgian's Corollary 2 supplies the published global anchor
+$\Lambda\le1/5$. The exterior and practical tail proved in
+Sections~\ref{sec:source}--\ref{sec:tail} cover the same enlarged upper
+time endpoint. Section~\ref{sec:descent} combines them with this separator
+and the following interior theorem to prove the strict global conclusion.
+
+\subsection{Complex-radius correction and the common normalisation}
+
+The supplementary floating-moment audit in the original Planat package
+assigns a radius $\rho_k$ to each of the real and imaginary coordinates.
+Such a rectangular enclosure gives the scalar estimate
+\[
+ |\Delta S_k|\le\sqrt{(\Delta\Re S_k)^2+(\Delta\Im S_k)^2}
+              \le\sqrt2\,\rho_k.
+\]
+Accordingly its displayed scalar error allowance $4.211\cdot10^{-7}$
+must be replaced by the conservative bound $5.96\cdot10^{-7}$ unless a
+separate disk enclosure of the smaller radius is proved. This correction
+concerns that supplementary scalar ledger. The original direct complex
+interval box calculations already propagate both coordinate intervals.
+The newly rebuilt Acb calculation likewise propagates both coordinates
+through every operation. An additional $\sqrt2$ debit on those complete
+complex enclosures would count the same uncertainty twice.
+
+On the common real line the balanced gauge satisfies
+\[
+ M_t(s_+)=GP,\qquad B_t=M_t(s_-)=G/P,\qquad
+ \frac{H_t}{B_t}=Pu,\qquad
+ \partial_x\left(\frac{H_t}{B_t}\right)
+       =P\bigl(u_x+\ii\Theta_xu\bigr).
+\]
+Here $G>0$, $\Theta$ is real and $|P|=1$. Only the first normalised
+modulus is used for the stationary boundary. The finite and infinite
+exterior use the real pair $(u,u_x)$, with the carrier derivative retained.
+No equality of differently normalised off-axis moduli is required.

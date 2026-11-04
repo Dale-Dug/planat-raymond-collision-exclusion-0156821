@@ -1,0 +1,371 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Certified Collision Exclusion and an Unconditional Upper Bound for the de Bruijn-Newman Constant},pdfauthor={Michel Planat and Dale James Raymond}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\ii}{\mathrm i}
+\setlength{\emergencystretch}{3em}
+\title[An upper bound $\Lambda<0.156821$]{Certified Collision Exclusion and an Unconditional Upper Bound $\Lambda<0.156821$ for the de Bruijn--Newman Constant}
+\author{Michel Planat}
+\address{Institut FEMTO-ST, CNRS UMR 6174, Universit\'e Marie et Louis Pasteur, Besan\c{c}on, France}
+\email{michel.planat@femto-st.fr}
+\author{Dale James Raymond}
+\date{3 November 2026}
+\subjclass[2020]{11M26, 11Y35, 65G30, 30D15}
+\keywords{de Bruijn--Newman constant, Riemann $\xi$-function, heat flow, multiple zeros, stability of Dirichlet polynomials, validated numerics}
+\begin{document}
+\begin{abstract}
+The de Bruijn--Newman constant $\Lambda$ is the transition time beyond which
+all zeros of the heat-deformed Riemann $\xi$-function are real. We develop a
+computer-assisted collision-exclusion method and obtain the bound
+$\Lambda<156821/10^6=0.156821$, in the normalisation of Polymath.
+The proof combines the published finite-height verification and the starting
+inequality $\Lambda\leq1/5$ with a compact-interior continuation theorem,
+five stable prime-polynomial Gram sources, certified moving-index recovery,
+a balanced real-jet transfer and a uniform Euler-product barrier at infinity.
+The resulting closed time-band exclusion, together with uniform remote reality,
+forces strictness at the proposed endpoint. The finite certificate uses 664,505
+structural Fourier coefficients, 44,182 closed torus boxes, 184 separator
+moments and 17,385 separator rectangles. We isolate a Cauchy--Schwarz
+obstruction intrinsic to the four-prime source family, explaining the narrow
+feasibility margin of the certified endpoint. We state the proof-to-certificate
+interface and distinguish the present unconditional logical claim from other
+recent, as yet unrefereed, computational bounds.
+\end{abstract}
+\maketitle
+
+
+\section{Introduction}\label{sec:introduction}
+
+\subsection{The constant and the Riemann hypothesis}
+The Riemann hypothesis (RH) asks whether every nontrivial zero of the Riemann
+zeta-function $\zeta(s)$ lies on the critical line $\Re s=1/2$. A complementary
+way to formulate this question is to deform the completed function
+$\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$ by the backward heat flow
+introduced by de Bruijn \cite{deBruijn1950}. With the normalisation used
+throughout this paper, put
+\begin{equation}\label{eq:intro-H}
+ H_t(z)=\int_0^\infty e^{tu^2}\Phi(u)\cos(zu)\,du,
+ \qquad H_0(z)=\frac18\xi\!\left(\frac{1+iz}{2}\right),
+\end{equation}
+where $\Phi$ is the classical positive theta kernel given in
+Section~\ref{sec:normalisation}. The entire functions $H_t$ satisfy
+$\partial_tH_t=-\partial_z^2H_t$. De Bruijn and Newman established the
+existence of a finite real number $\Lambda$ such that all zeros of $H_t$ are
+real exactly for $t\ge\Lambda$ \cite{deBruijn1950,Newman1976}. Thus
+\begin{equation}\label{eq:intro-rh}
+ \mathrm{RH}\quad\Longleftrightarrow\quad\Lambda\le0.
+\end{equation}
+Newman conjectured that $\Lambda\ge0$, and Rodgers and Tao proved this
+inequality \cite{RodgersTao2020}; another proof and extensions were given
+by Dobner \cite{Dobner2020}. Consequently RH is equivalent to $\Lambda=0$.
+Any positive upper bound is therefore quantitative information about the
+heat deformation, \emph{not} a proof of RH. For an introduction to related
+Fourier and Hermite structures see \cite{Romik2019}.
+
+\subsection{Historical context and status of numerical bounds}
+De Bruijn proved $\Lambda\le1/2$; Ki, Kim and Lee subsequently obtained
+$\Lambda<1/2$ \cite{KiKimLee2009}. The Polymath project developed effective
+approximations for $H_t$ and proved $\Lambda\le0.22$
+\cite{Polymath2019}. Platt and Trudgian then proved the published unconditional
+bound $\Lambda\le1/5=0.2$, using rigorous verification of the Riemann
+hypothesis through height $3\,000\,175\,332\,800$
+\cite{PlattTrudgian2021}. The latter result is the starting input here.
+
+Recent computational work is more heterogeneous.  Some reported upper
+bounds have a putatively unconditional proof architecture with substantial
+interval certificates, but have not yet been externally refereed.  Others
+establish a numerical comparison only under additional analytic premises or
+an assumed zero-free half-plane.  To avoid conflating these situations,
+Table~\ref{tab:history} distinguishes \textbf{U} (no unproved external
+analytic hypothesis is assumed by the stated argument),
+\textbf{C$_{\mathrm A}$} (conditional on specified, not yet completely
+validated analytic assembly premises), and \textbf{C$_{7/8}$} (conditional
+on the zero-free hypothesis $\mathsf H_{7/8}$ that $\zeta(s)\ne0$ for
+$\Re s>7/8$).  The further labels \textbf{P} (journal published) and
+\textbf{R} (publicly reported but not peer reviewed) distinguish the
+publication status.  For unrefereed U entries, unconditionality is the
+\emph{reported claim}, not an independent endorsement of its proof.
+Numerical ordering alone does not determine which result is established;
+compare the MathWorld historical index \cite{MathWorld}, which does not
+consistently distinguish these logical statuses.
+
+\begin{table}[htbp]\centering\small
+\caption{Selected upper bounds for the classical de Bruijn--Newman constant
+in the normalisation of \eqref{eq:intro-H}.  U, C$_{\mathrm A}$ and
+C$_{7/8}$ describe the logical assumptions as reported; P and R distinguish
+peer-reviewed publication from unrefereed dissemination.  The unrefereed
+unconditional claims are not certified here as established records.}
+\label{tab:history}
+\begin{tabular}{@{}p{.235\textwidth}p{.095\textwidth}p{.405\textwidth}p{.15\textwidth}@{}}\toprule
+Upper bound for $\Lambda$ & Year & Reference & Status\\\midrule
+$\le1/2$ & 1950 & de Bruijn \cite{deBruijn1950} & U, P\\
+$<1/2$ & 2009 & Ki--Kim--Lee \cite{KiKimLee2009} & U, P\\
+$\le0.22$ & 2019 & Polymath \cite{Polymath2019} & U, P\\
+$\le0.20$ & 2021 & Platt--Trudgian \cite{PlattTrudgian2021} & U, P\\\midrule
+$\le0.1875$ & 2026 & Mosaic Intelligence \cite{MosaicAssembly} & U, R\\
+$\le0.1787854$ & 2026 & Gomila \cite{Gomila2026} & U, R\\
+$\le0.1732$ & 2026 & Planat, genus-two curve \cite{PlanatGenus2026} & U, R\\
+$<0.172422$ & 2026 & Kornaus \cite{Kornaus2026} & U, R\\
+$<0.16$ & 2026 & Mosaic Intelligence \cite{MosaicAssembly} & U, R\\
+$<0.1595$ & 2026 & Mosaic Intelligence \cite{Mosaic01595} & U, R\\
+$<0.158$ & 2026 & Gordon \cite{Gordon2026} & U, R\\
+$<0.149396$ & 2026 & Raymond \cite{RaymondProbe2026} & U, R\\
+$\le0.148611789321711$ & 2026 & Planat, classical-strip comparison \cite{PlanatStrip2026} & C$_{\mathrm A}$, R\\
+$\le0.13963$ & 2026 & Hakimoglu-Brown \cite{HakimogluBrown2026} & C$_{7/8}$, R\\
+$<0.107965$ (reported) & 2026 & Raymond \cite{Raymond1072026} & C$_{7/8}$, R\\\midrule
+$<0.156821$ & 2026 & Present work (proposed) & U, draft\\\bottomrule
+\end{tabular}
+\end{table}
+
+The classical-strip comparison of Planat \cite{PlanatStrip2026}
+certifies a sharper numerical ceiling, namely
+$\Lambda\le148611789321711/10^{15}<0.148612$, \emph{assuming}
+its Theorem~1.1 premises (A1)--(A3): complete model-to-function
+correspondence, finite localisation and uniform first-contact reduction.
+The directed numerical comparison is certified, but those analytic premises
+are not fully established in that preprint.  It would therefore be
+incorrect to include $0.148612$ among established unconditional bounds.
+It is numerically slightly stronger than Raymond's reported
+$0.149396$ ceiling, but the status and proof architecture of the two
+reports require separate examination.  Planat's distinct $0.1732$
+bound \cite{PlanatGenus2026} was formulated to avoid such additional
+premises and makes no quasi-RH assumption; numerically, however, it is
+weaker than Kornaus's unrefereed $0.172422$ report.
+
+Hakimoglu-Brown's bound and Raymond's reported $0.107965$ estimate
+both invoke $\mathsf H_{7/8}$.  Even where an external formalisation of
+that zero-free statement is reported, neither its status nor the
+remaining model-to-function assembly is established by this paper;
+these entries are therefore marked C$_{7/8}$ here rather than treated
+as unconditional records \cite{HakimogluBrown2026,Raymond1072026}.
+Raymond's separately deposited classical-strip report
+\cite{RaymondProbe2026} does not itself serve as an input to our proof.
+Other computational antecedents include the version-pinned Mosaic source
+construction \cite{MosaicAssembly}; neither those certificates nor
+any of the recent unrefereed bounds are assumed in this theorem.
+
+\subsection{Our result and the collision-exclusion viewpoint}
+Our principal statement is the strict inequality
+\begin{equation}\label{eq:intro-main}
+ \boxed{\Lambda<\frac{156821}{1000000}=0.156821.}
+\end{equation}
+The numerical ordering of recent reports is not our claim of
+priority: some quoted values in Table~\ref{tab:history} are smaller,
+including the conditional classical-strip value $0.148612$.
+If its analytic and computational proof is accepted, the present paper
+would provide a stronger unconditional bound than the published
+$0.20$ benchmark and than the reported $0.1732$, $0.172422$,
+$0.1595$ and $0.158$ ceilings.  We do not assert precedence over the
+unrefereed $0.149396$ claim, whose smaller value and claimed logical
+status demand separate assessment.  Our contribution is a distinct,
+closed-band collision-exclusion theorem with a traceable certification
+architecture and no new zero-free-region hypothesis or unvalidated
+premises of the form (A1)--(A3).\par\medskip
+Unlike the earlier canopy criterion, which prevents \emph{nonreal zeros}
+from crossing a prescribed complex boundary, our global argument prevents
+\emph{multiple real zeros} on a closed interval of heat times. The two
+objectives are different: excluding a collision of real zeros only requires
+that the physical pair $(H_t(x),\partial_xH_t(x))$ never vanish
+simultaneously. The latter can be reduced, after a balanced real gauge,
+to a positivity statement for a Hermitian form in a pair of analytic
+prime-polynomial coordinates. That replacement is the conceptual gain
+which permits the threshold in \eqref{eq:intro-main} to be reached with
+the same published finite-RH verification as in \cite{PlattTrudgian2021}.
+
+The proof separates three regions. A stationary separator at $x=X$
+and a local Hermite splitting argument propagate reality of all zeros in
+the compact interior. Five explicitly weighted, stable source polynomials,
+closed interval certificates and a support-preserving transport rule
+exclude multiple real zeros in the finite exterior $X\le |x|\le W$.
+A distinct Euler-product differential inequality handles $|x|\ge W$.
+The closed regions cover every finite real $x$ for the entire interval
+$156821/10^6\le t\le1/5$. Polymath's remote-reality theorem then ensures
+that any \emph{positive} critical heat time would produce a finite multiple
+real zero; the exclusions give \eqref{eq:intro-main}, including strictness
+at equality. The formal regional assembly is given in
+Section~\ref{sec:descent}, and its quantitative premises are stated in
+Section~\ref{sec:normalisation}.
+
+\subsection{Relation to earlier work and organisation}
+The collective zero-motion and off-zero logarithmic-derivative viewpoint
+of Planat \cite{PlanatCollective2026} provides related context, but no
+theorem from that manuscript is a premise of the present proof. Planat's
+genus-two spectral-curve preprint \cite{PlanatGenus2026} includes the
+distinct, reported bound $\Lambda\le0.1732$ in its first version,
+using reciprocal-head/canopy machinery. Planat's separate
+classical-strip comparison \cite{PlanatStrip2026} uses Raymond's
+translated-probe data and gives a sharper conditional ceiling under
+premises (A1)--(A3). Neither paper supplies a hypothesis to the
+present proof: our collision-exclusion method is a different global
+analytic construction.
+
+The body of the paper gives the analytic gauge and physical admission,
+then the prime-polynomial source and its finite certificates, the
+stationary separator, the compact interior theorem, the infinite tail
+and the final strictness argument. The closing section explains which
+computational assertions are recorded in the certificate archive and
+how an independent reader can audit their domains, program inputs and
+outward-rounded enclosures. The Cauchy--Schwarz obstruction for the
+four-prime source family is stated with the source construction; it
+explains the unusually close proximity of our endpoint to the method's
+feasibility threshold but is not a restriction on $\Lambda$ itself.
+
+
+\section{Definitions, published inputs and theorem architecture}
+\label{sec:normalisation}
+Retain \eqref{eq:intro-H} and write the theta kernel explicitly as
+\[
+ \Phi(u)=\sum_{n\ge1}(2\pi^2n^4e^{9u}-3\pi n^2e^{5u})
+ e^{-\pi n^2e^{4u}}.
+\]
+The function $H_t$ is entire, even and real-type in $z$, jointly
+holomorphic in $(t,z)$, and solves $\partial_tH_t=-\partial_z^2H_t$.
+The de Bruijn--Newman theorem identifies the critical time $\Lambda$
+for reality of all zeros.
+
+\subsection{Published starting theorems}
+We use the explicit Polymath approximation (Theorem 1.3 and equations
+(20)--(24)), its zero-strip theorem (Theorem 3.2), and its uniform
+remote-reality theorem (Theorem 1.5(i)) \cite{Polymath2019}.
+We also use the exact verified height $T_{\rm PT}=3000175332800$ and
+Corollary~2, $\Lambda\le1/5$, of Platt and Trudgian
+\cite{PlattTrudgian2021}. These are the only externally adopted
+published analytic and finite-verification results needed for
+\eqref{eq:intro-main}. No hypothesis of RH, quasi-RH, or a new
+zero-free half-plane enters the proof.
+
+\subsection{Closed domains and the three physical exclusion statements}
+Set
+\[
+ a=\frac{156821}{1000000},\qquad b=\frac15,\qquad
+ X=6000000185827,\qquad W=72382294738709.
+\]
+The balanced analytic estimates hold on the larger time band
+$[98/625,1/5]$ and, for the finite-exterior admission, up to
+$W_g=120000000000000>W$. The remainder estimates extend for every
+$x\ge X$. At each natural-index wall the source polynomial is defined
+using its right-hand integer index; no discontinuous index is ever
+differentiated. Every decimal inequality in the mathematical proof is
+understood as an exact terminating rational inequality, rounded outward
+from the enclosed interval.
+\begin{table}[htbp]\centering\small
+\caption{Exhaustive regional obligations for the main theorem.}
+\label{tab:regions}
+\begin{tabular}{@{}p{.24\textwidth}p{.27\textwidth}p{.42\textwidth}@{}}\toprule
+Region & Closed domain & Nonvanishing or reality conclusion\\\midrule
+Stationary interface & $x=X$, $0\le t\le b$, $0\le y\le1$ &
+$|H_t/B_t|>7/800$ and $B_t\ne0$.\\
+Compact interior & $|\Re z|\le X$, $0<t\le b$ & All zeros are real and simple, by interior propagation.\\
+Finite exterior & $X\le|x|\le W$, $a\le t\le b$ &
+Stable polynomial modulus $>1/790$; hence $(H_t,H'_t)\ne(0,0)$.\\
+Infinite exterior & $|x|\ge W$, $a\le t\le b$ &
+For the real gauge $u$, $u^2+u_x^2>3/10000$.\\\bottomrule
+\end{tabular}
+\end{table}
+The interfaces are closed at $X$ and $W$, and the global theorem
+requires all real $x$. If $a\le\Lambda\le b$, the critical-time
+compactness lemma produces a finite multiple real zero at $t=\Lambda$;
+Table~\ref{tab:regions} excludes such a point. If $\Lambda<a$ the result
+is immediate. Thus equality at $a$ is excluded, not merely bounded.
+
+\subsection{Why the method improves on a canopy barrier}
+Polymath's earlier upper-bound criterion involves a complex zero-free
+canopy whose nonzero height contributes $y_0^2/2$ to the resulting upper
+bound \cite[Theorem 1.2]{Polymath2019}. Here we replace that criterion
+with an exclusion of real double zeros on the full closed time band.
+The published finite-height input is unchanged; the improvement is
+obtained from the global criterion and new physical-jet certificates.
+
+\input{math/balanced_gauge.tex}
+\input{math/multi_anchor_transport.tex}
+\input{math/finite_arithmetic.tex}
+\input{math/PHYSICAL_SEPARATOR_TRANSFER.tex}
+\input{math/INTERIOR_THEOREM.tex}
+\input{math/infinite_tail.tex}
+\input{math/global_descent.tex}
+
+\section{Discussion and outlook}\label{sec:discussion}
+The proof gives a strict upper bound from a closed-band exclusion of
+real multiple zeros rather than a canopy of complex nonvanishing.
+This is important independently of the decimal endpoint: it separates
+the global de Bruijn--Newman argument into a compact initial-region
+theorem, finite spatial stability certificates, and an infinite-tail
+physical differential inequality. The same published finite-height
+RH calculation is sufficient for the present approach, and no
+independent hypothesis about the location of unverified zeta zeros
+is made.
+
+The four-prime Cauchy--Schwarz obstruction identifies a limit of the
+particular positive-weight Gram source family, not a lower limit on
+$\Lambda$. Enlarging the smooth-prime basis or using a different stable
+polynomial architecture may alter that feasibility constraint.
+The arithmetic and interval-computation requirements of such an
+extension remain substantial, and the present paper makes no further
+numerical claim. The full certificate record is important because the
+strict inequality relies on outward-rounded bounds at finite,
+closed geometries rather than on sample values of the model function.
+
+\section{Computational evidence and independent reproducibility}\label{sec:replay}
+The proof uses a finite collection of inequalities for explicitly defined
+Dirichlet-polynomial coefficients and parameter rectangles. The
+computation is designed to be \emph{proof-bearing}: each finite box is
+closed, interval operations are outward rounded, and every interval
+lower bound includes approximation and discarded-support charges.
+The analytic argument invokes the certified statements themselves,
+not an informal plot or a sampled numerical minimum.
+
+In the frozen computational reconstruction supplied by Raymond, the
+unchanged reference driver \texttt{replay\_main.py} reconstructs five
+full Fourier source tensors (664,505 structural coefficients), checks
+44,182 torus boxes, rebuilds all 184 Acb separator moments and
+17,385 separator rectangles, and evaluates the 56 recovery inequalities
+with separate geometry checks. The accompanying record contains source
+hashes, full execution logs, exact-rational gauge tests, centred-moment
+checks and complete Euler-tail arithmetic. Independent diagnostic
+programs check portions of the same chain by alternative formulas;
+most directed computations share the Arb/FLINT numerical library.
+Accordingly, those diagnostics are not described as an independently
+implemented, end-to-end interval proof.
+
+The certificate outputs are intended to be hosted in a version-pinned,
+public, immutable scientific release, with a checksum manifest and a
+single replay entry point. The present arXiv source includes compact
+ancillary proof-input hashes and checking scripts; it does not include
+the entire large archive. For journal review, the exact certificate
+release identifier and permanent address must be inserted and checked
+by both authors before submission. The lack of a complete copy inside
+the arXiv source is not a mathematical assumption, but accessible
+full data are essential for reproducible refereeing.
+
+\paragraph{Separation from exploratory extensions.}
+The structural obstruction for the four-prime Gram family explains why
+the chosen endpoint lies close to that family's feasibility limit.
+It does not prohibit a different prime basis or a better lower bound.
+Preliminary five-prime candidates toward $0.155$ are outside the
+present theorem and no assertion about them enters the proof.
+
+\section*{Declaration of AI-assisted research and verification}
+AI-based systems were used in mathematical exploration, program
+construction, checking and exposition. The earlier stages of this
+project used OpenAI ChatGPT 6.1; OpenAI ChatGPT GPT-6 assisted with
+subsequent mathematical and editorial revisions. An adversarial audit
+was conducted using Anthropic Claude Opus (the submitted audit file
+identifies the model as Opus 5; the exact version designation is to be
+confirmed by the authors). The AI audit helped identify a
+Cauchy--Schwarz obstruction and expository issues, which were then
+examined separately. None of these systems is an author, and an AI audit
+is not a substitute for mathematical refereeing. The human authors
+accept responsibility for the results, the interval-certificate
+provenance, the references and the final manuscript.
+
+\input{references.tex}
+\end{document}

@@ -1,0 +1,164 @@
+% Proposed replacement for math/global_descent.tex.
+% The regional assembly is intentionally a theorem with explicit hypotheses.
+% Certifying those hypotheses is a separate obligation of the other modules.
+\section{Critical-time compactness and proof of the main theorem}
+\label{sec:descent}
+
+\begin{lemma}[Uniform remote reality on a positive time band]
+\label{lem:uniform-remote-band}
+For every $0<r\le b\le1/2$ there is a finite $R_0=R_0(r)$ such that
+\[
+ t\in[r,b],\quad H_t(z)=0,\quad |\Re z|\ge R_0
+ \quad\Longrightarrow\quad z\in\mathbb R.
+\]
+\end{lemma}
+\begin{proof}
+Polymath's Theorem~1.5(i) \cite{Polymath2019} supplies an absolute
+constant $C>0$ for the positive-real-part cutoff $e^{C/t}$ throughout
+$0<t\le1/2$. Choose $R_0=e^{C/r}$. Then $R_0\ge e^{C/t}$ for
+$r\le t\le b$, so the cited result applies. Evenness handles negative
+real parts.
+\end{proof}
+
+The assertion is uniform only after a positive lower time $r$ is fixed.
+No uniform cutoff as $t\downarrow0$ is asserted. The proof uses the
+reality conclusion of the published theorem; its asymptotic location
+formula and its separate uniqueness statement are not needed.
+
+\begin{lemma}[Finite collision at a positive critical time]\label{lem:stall}
+If $0<\Lambda\le1/2$, then $H_\Lambda$ has a multiple real zero at a
+finite point.
+\end{lemma}
+\begin{proof}
+By the defining de Bruijn--Newman theorem, every zero of $H_\Lambda$ is
+real. Suppose, for a contradiction, that every such zero is simple.
+Apply Lemma~\ref{lem:uniform-remote-band} to
+$[r,\Lambda]$, where $r=\Lambda/2>0$. Choose $R>R_0$ with
+$H_\Lambda(R)\ne0$ and $H_\Lambda(-R)\ne0$. Such a choice is possible
+because $H_\Lambda$ is a nonzero entire function and its zeros are
+discrete. Nontriviality also follows directly from
+$H_\Lambda(0)>0$.
+
+Let $K=\{z:|\Re z|\le R,\ |\Im z|\le2\}$. Its boundary is zero-free
+at time $\Lambda$: the vertical sides can meet the real axis only at
+$\pm R$, and all zeros at this time are real. It contains finitely many
+zeros. Put pairwise disjoint closed disks around them, centred on the
+real axis and contained in the interior of $K$, with exactly one zero
+in each disk. Their boundaries and the closed complement of their
+interiors in $K$ are zero-free at $\Lambda$.
+
+Joint continuity gives a zero-free complement for every real $t$
+sufficiently close to $\Lambda$. Rouch\'e's theorem on the disk
+boundaries preserves one zero per disk, counted with multiplicity.
+Each disk is conjugation-invariant and $H_t$ is real-type, so its unique
+zero is real. Thus every zero inside $K$ is real at every such time.
+
+Choose one of these times with $r\le t<\Lambda$. The coarse de Bruijn
+strip excludes zeros with $|\Im z|>1$. Every zero outside $K$ must
+therefore satisfy $|\Re z|>R>R_0$ and is real by
+Lemma~\ref{lem:uniform-remote-band}. This would make all zeros of $H_t$
+real at a time below $\Lambda$, a contradiction. At least one zero of
+$H_\Lambda$ is therefore multiple. It is real and finite.
+\end{proof}
+
+No assertion about remote simplicity is used in this proof. No numerical
+value of $R_0$ is required, and no lower-bound theorem for $\Lambda$ is
+used: positivity of $\Lambda$ will follow from the contradictory case
+in the next theorem.
+
+\begin{theorem}[Regional assembly criterion]\label{thm:regional-assembly}
+Set
+\[
+ a=\frac{156821}{1000000},\qquad b=\frac15,\qquad
+ X=6000000185827,\qquad W=72382294738709.
+\]
+Assume the following three physical statements:
+\begin{enumerate}
+\item \textbf{Closed stationary boundary.}
+      $H_t(X+iy)\ne0$ for every $(t,y)\in[0,b]\times[0,1]$.
+\item \textbf{Closed finite exterior.}
+      $(H_t(x),\partial_xH_t(x))\ne(0,0)$ whenever
+      $a\le t\le b$ and $X\le x\le W$.
+\item \textbf{Closed infinite exterior.}
+      $(H_t(x),\partial_xH_t(x))\ne(0,0)$ whenever
+      $a\le t\le b$ and $x\ge W$.
+\end{enumerate}
+Then, using the adopted published Platt--Trudgian results and the
+Polymath strip and remote-reality theorems,
+\[
+ \Lambda<\frac{156821}{1000000}.
+\]
+\end{theorem}
+
+\begin{proof}
+Platt--Trudgian's Corollary~2 \cite{PlattTrudgian2021} gives
+$\Lambda\le b$. If $\Lambda<a$, the conclusion already holds.
+Otherwise $a\le\Lambda\le b$, so $0<\Lambda\le1/2$ and
+Lemma~\ref{lem:stall} supplies a multiple real zero of $H_\Lambda$.
+
+The first hypothesis and Corollary~\ref{cor:physical-interior} exclude
+all multiple real zeros on $|x|\le X$ for every $0<t\le b$.
+The second and third hypotheses exclude them on $[X,W]$ and
+$[W,\infty)$ for $a\le t\le b$. Evenness gives the same exclusion
+at negative $x$, since $H_t(-x)=H_t(x)$ and
+$\partial_xH_t(-x)=-\partial_xH_t(x)$.
+These closed regions cover the entire real line. Hence the multiple
+zero at $t=\Lambda\in[a,b]$ cannot exist, a contradiction.
+\end{proof}
+
+\paragraph{What the criterion requires from the certificates.}
+The finite-exterior hypothesis is a statement about the physical real
+jet. A lower bound for a complex source polynomial alone does not imply
+it. Its proof must include the carrier derivative, both remainder
+estimates, all moving-index and source-handoff terms, and a strictly
+positive final Hermitian reserve on the stated closed domain.
+Similarly, the separator must be transferred to $H_t$ with its full
+complex error allowance, and the infinite-exterior bound must imply
+nonvanishing of the physical pair $(H_t,\partial_xH_t)$.
+
+If a regional calculation gives $u^2+u_x^2>0$ for
+$u(t,x)=H_t(x)/A(t,x)$ with a nonzero real differentiable factor $A$,
+then it does imply the required physical exclusion: at any common zero
+of $H_t$ and $\partial_xH_t$, both $u$ and $u_x$ vanish. The factors used
+in different regions need not coincide, because the hypotheses concern
+the same physical function after this transfer.
+
+Both time endpoints and both spatial seams are included in the criterion.
+It excludes $\Lambda=a$ as well as $a<\Lambda\le b$, which is why the
+conclusion is strict. This is a qualitative strict inequality; no
+specific further decrement below $a$ is furnished by compactness.
+
+The preceding theorem isolates the analytic assembly from the regional
+calculations. Its hypotheses are discharged by the specific modules of
+this manuscript in the following application.
+
+\begin{theorem}[Computer-assisted upper bound]
+\label{thm:global}
+In the normalisation $H_0(z)=\xi((1+\ii z)/2)/8$, the exact-input
+certificates and the analytic transfers developed in this manuscript give
+\[
+ \boxed{\Lambda<\frac{156821}{1000000}=0.156821.}
+\]
+The adopted published inputs are precisely those listed in
+Section~\ref{sec:normalisation}; their original large computations are
+not rerun here.
+\end{theorem}
+\begin{proof}
+Section~\ref{sec:separator} proves the closed stationary boundary with
+normalised physical modulus greater than $7/800$.
+Theorem~\ref{thm:multi-gluing} and the five complete source certificates
+give a stable full prime polynomial with modulus greater than $1/790$
+on the closed finite exterior. Its coefficients agree exactly with the
+balanced gauge through $c_{\rm pol}=\Rea\alpha/2$.
+Corollary~\ref{cor:admission} therefore supplies the second physical
+hypothesis, including every natural-index wall and every source handoff.
+Section~\ref{sec:tail} proves $u^2+u_x^2>3/10000$ on the whole infinite
+exterior with the same real gauge; this supplies the third hypothesis.
+The three domains have the common time band $[a,b]$ where required,
+and cover both spatial seams. Theorem~\ref{thm:regional-assembly} applies.
+\end{proof}
+
+The theorem is the mathematical claim of proposed version 0.3. The fresh
+finite replay and the proof audit are documented separately; author approval
+and independent human mathematical examination remain part of preparing a
+submission. The statement does not represent completed peer review.

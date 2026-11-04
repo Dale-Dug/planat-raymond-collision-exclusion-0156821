@@ -1,0 +1,55 @@
+{
+  "status": "PASS_FOCUSED_RESULT_STATUSES_HASHES_AND_FRESH_INPUT_BINDINGS",
+  "main_status": "PASS_ALL_0156821_FINITE_ARITHMETIC_AND_INTERFACES",
+  "checker_sha256": "7b0ac44faa9c47b1e23f817c3d8f48718dfe273421b6890e28a8d9e18707eb10",
+  "scientific_input_files": 44,
+  "scientific_inventory_sha256": "73ec6868af60896d9b02bacb01871f37f99fe5b0e07a2dd11d692db8550c65e5",
+  "main_output_manifest_entries_checked": 194,
+  "main_output_manifest_sha256": "69c6fc4cabf8387e27aa9afae18b43669a3d5f9cf412af9751a0966d8a38ba07",
+  "main_replay_receipt_sha256": "cf9b2a04d7a98611aafeb71c2a1afcf2d0071f714e23c188b7dad1bcb25909a5",
+  "main_step_log_hashes_checked": 7,
+  "additional_checks": [
+    {
+      "checker": "audit_transport_exact.py",
+      "checker_sha256": "8eb897c749a569f84a8495a93dc7137e2981eb45ac645c867d02ab90e82457e0",
+      "status": "PASS_EXACT_TRANSPORT_SUPPORT_COVERAGE_BINDINGS_AND_RECORDED_ENCLOSURES",
+      "receipt": "review_independent_checks/moving_index/exact_transport_audit.json",
+      "receipt_sha256": "e09641752c26609c09215ef1e2acaf6e5a3ac99e7481b461630c63f36bcce5e8",
+      "log": "review_independent_checks/audit_transport_exact.py.log",
+      "log_sha256": "8a4b92722a36139581af17a78b1abe2ac8b7019783ce31e43bef837949f71afb"
+    },
+    {
+      "checker": "recompute_recovery_256.py",
+      "checker_sha256": "fb97626fd6c92f1a18804e78ac730468e5fa1306acc54012f51a9064fde2dd22",
+      "status": "PASS_ALL_56_RECOVERY_LEAVES_INDEPENDENT_CANCELLED_FORMULA_ARB_256",
+      "receipt": "review_independent_checks/moving_index/recovery_256_receipt.json",
+      "receipt_sha256": "beb682d545ccf68ca8a7f1084bdc9e053670192d18533fa831c25aa78ce5bbdc",
+      "log": "review_independent_checks/recompute_recovery_256.py.log",
+      "log_sha256": "ddcab59b907c20fea522307ab1623fd938c77f12bc1ad6a989cfa8c8d0a2e68b"
+    },
+    {
+      "checker": "check_separator_tail_interfaces.py",
+      "checker_sha256": "e53bc01837d70ac5ba4fd5c37f04284b40abe2dfb7f6e624a919d9de77dec612",
+      "status": "PASS_TARGETED_INDEPENDENT_INTERFACE_CHECKS",
+      "receipt": "review_independent_checks/separator_tail/interface_check_receipt.json",
+      "receipt_sha256": "37f5d5d75fa155f66eafe7d7e34405918af0cf2e2d4f89adab48705b136c33fc",
+      "log": "review_independent_checks/check_separator_tail_interfaces.py.log",
+      "log_sha256": "c6cd1247ebfb81f1c2117eec77306b878c8605af66bf1a12d96cebab3d893635"
+    },
+    {
+      "checker": "check_additional_reserves.py",
+      "checker_sha256": "1e92cbeb529cc026d7ccac7cf30b577f4958ac822951050759c3a2f532becdae",
+      "status": "PASS_EXACT_ADDITIONAL_RESERVES",
+      "receipt": "review_independent_checks/additional_reserves.json",
+      "receipt_sha256": "b5943c49261253f8319abb94204b55abaf00b013b4a3c53b502b252dd2412b58",
+      "log": "review_independent_checks/check_additional_reserves.py.log",
+      "log_sha256": "6a79f50e790777d7c8727091cde58ebd87c18deca4c9bbd161a1fd2729bea4fc"
+    }
+  ],
+  "separator_moments_sha256": "96f00795c5542963408206cf490dfdae9e5b305f69fb9f7c4dfbc5484955b5c9",
+  "separator_leaf_csv_sha256": "fed5ee9afddfc273b4a6c7b9dea7b4d7ece4808b7ad3ecc5f48bae1b6f35bb0f",
+  "fresh_bank_bindings_checked": true,
+  "focused_output_manifest_entries_checked": 206,
+  "focused_output_manifest_note": "Checked existing focused manifest.",
+  "scope": "Review-only status/hash/input-binding verification; no interval arithmetic or analytic theorem is recomputed."
+}

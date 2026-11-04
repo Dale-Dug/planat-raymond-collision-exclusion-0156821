@@ -1,0 +1,76 @@
+\section{Validated polynomial inequalities: arithmetic and enclosure criteria}
+
+For each exact source, all coefficients of the real trigonometric
+polynomial $T_j$ in (G) are reconstructed by directed Arb arithmetic.
+The finite support is generated from integer prime-valuation vectors,
+with the full rough-fibre pair sums and the full reciprocal-product
+convolution. A Fourier coefficient outside this structural support is
+algebraically zero. There are 132901 represented frequencies per source,
+including opposite frequencies and the constant.
+
+Write $T=\sum_k c_ke^{ik\cdot\theta}$ and split it as a retained
+finite real cosine polynomial $T_{\rm keep}$ plus a remainder. The
+outward sum of the absolute values of all discarded coefficients is
+$\eta$, so
+\[
+ |T(\theta)-T_{\rm keep}(\theta)|\le\eta
+ \quad\hbox{at every phase.}
+\]
+Both coefficient enclosure uncertainty and trigonometric quantisation
+are included in the derivative-jet enclosures. In particular a discarded
+small coefficient is charged uniformly, rather than set to zero without
+an error allowance.
+
+For a closed box with centre $\theta_0$ and half-widths
+$h=(h_1,\ldots,h_4)$, let $J_\alpha$ enclose
+$\partial^\alpha T_{\rm keep}(\theta_0)$ for $|\alpha|\le3$,
+and let
+\[
+ M_\alpha\ge\sum_{k\ \rm kept}|c_k|\prod_{r=1}^4|k_r|^{\alpha_r}
+ \qquad(|\alpha|=4).
+\]
+The cosine representation collects the opposite modes with their correct
+factor of two. The displayed formula is equivalently stated in the full
+Fourier representation. Taylor's formula along the segment from
+$\theta_0$ to $\theta$ gives the rigorous lower bound
+\[
+ T(\theta)\ge\inf J_0-\eta
+ -\sum_{1\le|\alpha|\le3}\frac{h^\alpha}{\alpha!}
+          \sup|J_\alpha|
+ -\sum_{|\alpha|=4}\frac{h^\alpha}{\alpha!}M_\alpha.       \tag{FB1}
+\]
+Indeed the fourth derivative of that one-variable restriction expands
+multinomially, and $|e^{ik\cdot\theta}|=1$ bounds its every derivative
+term by the corresponding absolute Fourier moment. The one-variable
+integral remainder supplies the factor $1/4!$, cancelling the
+multinomial numerator. This proves (FB1) on the closed box, including
+all its faces. There are 35 multiindices through degree three and 35
+of degree four in four variables.
+
+The programs quantise the retained coefficients and trigonometric
+values to denominator $2^{44}$, compute the jets by exact integer
+accumulation, and bound every quantisation error before (FB1) is used.
+Signed 64-bit input and phase ranges and signed 128-bit accumulator
+ranges are verified before the C++ calculation. A Python arbitrary-
+precision implementation checks selected complete rows, including
+every maximum-depth row and each critical row. The range argument and
+the full native loop apply to every row; the selected comparisons are
+additional implementation controls.
+
+Each final box comes from a finite exact dyadic cover. The primary
+coverage check establishes total volume and disjoint interiors. A
+separate check starts from an exact dense census of the 6016-box
+initial cover on $64^4$ cells, then replays every bisection and demands
+equality with the final box list. Closed shared faces belong to both
+neighbours. Thus checking (FB1) on all final boxes proves the whole
+torus inequality, with no appeal to an unexamined numerical sampling
+density. Every final lower bound exceeds the exact threshold $10^{-6}$.
+
+An additional export audit inspects every dyadic coefficient interval
+$[l_k/2^{80},u_k/2^{80}]$ and proves $u_k-l_k\le2$.
+Consequently each exported midpoint has error at most $2^{-80}$.
+This width conclusion is checked from the actual intervals; it does
+not follow merely from the choice of an export grid.
+The original $0.16$ comparison separately includes the absolute mass
+of floating coefficients outside the algebraic support, so its full
+Fourier $\ell^1$ discrepancy also controls the uniform polynomial error.

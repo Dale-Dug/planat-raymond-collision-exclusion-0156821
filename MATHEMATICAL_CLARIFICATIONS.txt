@@ -1,0 +1,33 @@
+Clarifications accompanying Michel Planat's unchanged v0.6
+4 November 2026
+
+Target archive SHA-256:
+c0a646f3c9f4c519d0b93545be25ea5340d4819d7ff6095840aa65aaa2d766b5
+
+These are a separate reading note. No manuscript source, PDF, certificate,
+error budget or endpoint has been changed.
+
+1. Separator factors. In PHYSICAL_SEPARATOR_TRANSFER.tex, the B external
+   factor is bounded by 1 and the A external factor by sqrt(n0):
+     |exp((b_sep + t*ell/4)*ell)| <= 1,
+     |exp((a_sep + t*ell/4)*ell)| <= sqrt(n0).
+   One sentence reverses their order. The total truncation allowance already
+   uses 1 + sqrt(n0), so the existing budget and result are unaffected.
+   The supplied supplement gives the correct order.
+
+2. Tail notation. The two c(x) occurrences in the phase-length calculation
+   mean the already defined c_pol(x). No bound or coefficient changes.
+
+3. Computation-to-text correspondence. The primary recovery program uses
+   OR3; the separately implemented 256-bit recovery check uses equivalent
+   OR4. Both have been executed successfully. This distinction does not
+   change either formula or any accepted inequality.
+
+The scalar Gram-ceiling diagnostic is outside the certified main proof. Its
+0.001262364858 figure uses the positive root of the admission quadratic Q
+plus the first-leaf entrant integral; the main proof still uses 1/790.
+The direct Arb diagnostic receipt is included separately.
+
+The completed analytic examination found no defect requiring a changed
+theorem, numerical witness or proof construction. This is an AI-assisted
+review statement, not a report of external human refereeing.

@@ -1,0 +1,42 @@
+{
+  "status": "PASS_COMPLETE_FOCUSED_REPLAY_AND_INTERFACE_CHECKS",
+  "main_status": "PASS_ALL_0156821_FINITE_ARITHMETIC_AND_INTERFACES",
+  "scientific_input_count": 44,
+  "scientific_input_files_unchanged": true,
+  "additional_checks": [
+    {
+      "checker": "audit_transport_exact.py",
+      "checker_sha256": "8eb897c749a569f84a8495a93dc7137e2981eb45ac645c867d02ab90e82457e0",
+      "log": "review_independent_checks/audit_transport_exact.py.log",
+      "log_sha256": "8a4b92722a36139581af17a78b1abe2ac8b7019783ce31e43bef837949f71afb"
+    },
+    {
+      "checker": "recompute_recovery_256.py",
+      "checker_sha256": "fb97626fd6c92f1a18804e78ac730468e5fa1306acc54012f51a9064fde2dd22",
+      "log": "review_independent_checks/recompute_recovery_256.py.log",
+      "log_sha256": "ddcab59b907c20fea522307ab1623fd938c77f12bc1ad6a989cfa8c8d0a2e68b"
+    },
+    {
+      "checker": "check_separator_tail_interfaces.py",
+      "checker_sha256": "e53bc01837d70ac5ba4fd5c37f04284b40abe2dfb7f6e624a919d9de77dec612",
+      "log": "review_independent_checks/check_separator_tail_interfaces.py.log",
+      "log_sha256": "c6cd1247ebfb81f1c2117eec77306b878c8605af66bf1a12d96cebab3d893635"
+    },
+    {
+      "checker": "check_additional_reserves.py",
+      "checker_sha256": "1e92cbeb529cc026d7ccac7cf30b577f4958ac822951050759c3a2f532becdae",
+      "log": "review_independent_checks/check_additional_reserves.py.log",
+      "log_sha256": "6a79f50e790777d7c8727091cde58ebd87c18deca4c9bbd161a1fd2729bea4fc"
+    }
+  ],
+  "integrity_postflight": {
+    "status": "PASS_FOCUSED_RESULT_STATUSES_HASHES_AND_FRESH_INPUT_BINDINGS",
+    "checker_sha256": "7b0ac44faa9c47b1e23f817c3d8f48718dfe273421b6890e28a8d9e18707eb10",
+    "receipt": "review_independent_checks/postflight_integrity.json",
+    "receipt_sha256": "1e9ec7c95ef0544b06cfe72a8d0105736f2fd34b16a221a356332ea0db53d224",
+    "log": "review_independent_checks/postflight_integrity.log",
+    "log_sha256": "1e9ec7c95ef0544b06cfe72a8d0105736f2fd34b16a221a356332ea0db53d224"
+  },
+  "elapsed_seconds": 541.9705649329999,
+  "scope": "All finite main-proof stages and four additional interface checks. Analytic proof and adopted published inputs remain separate obligations."
+}

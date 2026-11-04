@@ -1,0 +1,24 @@
+PASS_FOCUSED_PACKAGE_INTEGRITY_AND_44_SCIENTIFIC_INPUTS
+START 01_five_gram_sources
+START 04_exact_uniform_gauge
+START 02_all_184_separator_moments
+PASS 04_exact_uniform_gauge seconds 8.054
+START 05_centred_moment_192
+PASS 05_centred_moment_192 seconds 4.347
+START 05_centred_moment_256
+PASS 05_centred_moment_256 seconds 0.755
+PASS 02_all_184_separator_moments seconds 366.418
+START 03_closed_separator_geometry
+PASS 03_closed_separator_geometry seconds 0.685
+PASS 01_five_gram_sources seconds 419.841
+START 06_all_transport_tail_and_bindings
+PASS 06_all_transport_tail_and_bindings seconds 94.199
+PASS_ALL_0156821_FINITE_ARITHMETIC_AND_INTERFACES
+Seconds: 514.1
+Analytic assembly: proof/proof_manuscript.tex
+RUN additional interface check audit_transport_exact.py
+RUN additional interface check recompute_recovery_256.py
+RUN additional interface check check_separator_tail_interfaces.py
+RUN additional interface check check_additional_reserves.py
+PASS_COMPLETE_FOCUSED_REPLAY_AND_INTERFACE_CHECKS
+Analytic proof: core/proof/proof_manuscript.tex; supporting_proofs/

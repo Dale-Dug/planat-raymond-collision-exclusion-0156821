@@ -1,0 +1,746 @@
+\section{Analytic normalisation and physical real-jet admission}\label{sec:gauge}
+
+The real-jet collision framework is recorded in Mosaic's source
+\cite{MosaicAssembly}. The balanced analytic normalisation, centred-moment
+estimate and explicit physical admission bounds below are derived here
+from the published Polymath approximation \cite{Polymath2019}.
+
+Use Polymath's normalisation
+$H_0(z)=\xi((1+\ii z)/2)/8$ and
+$\partial_tH_t=-\partial_z^2H_t$.  For the elementary prefactor put
+\begin{align*}
+ M_0(s)&=\frac{\sqrt{2\pi}}{16}s(s-1)\pi^{-s/2}
+ \exp\left(\frac{s-1}{2}\Log(s/2)-s/2\right),\\
+ \alpha(s)&=\frac1{2s}+\frac1{s-1}+\frac12\Log\frac{s}{2\pi},
+ &M_t(s)&=M_0(s)\exp\{t\alpha(s)^2/4\}.
+\end{align*}
+The logarithms here and the corresponding analytic logarithm of $M_0$
+are those in Polymath equations (6)--(10).  Set
+\[
+ a_g=\frac{98}{625},\quad T=\frac15,\quad
+ X=6000000185827,\quad U=X-1,\quad W_g=120000000000000.
+\]
+The constants $a_g,W_g$ are the uniform analytic limits in this section.
+The current endpoint and exterior seam are admitted because
+$156821/1000000>a_g$ and $72382294738709<W_g$.
+Fix $t\in[a_g,T]$ and a real $x\ge X$.  Write
+\[
+ L_x=\log\frac{x}{4\pi},\quad R_x=\frac{12}{L_x},\quad
+ N=\left\lfloor\sqrt{\frac{x}{4\pi}+\frac{t}{16}}\right\rfloor.
+\]
+At an index wall this is the right-hand index.  Hold this $N$ fixed
+throughout the following closed disk, and in all spatial derivatives.
+For $|z-x|\le R_x$ define
+\begin{align*}
+ s_\pm(z)&=\frac{1\pm\ii z}{2},&
+ w_\pm(z)&=s_\pm(z)+\frac t2\alpha(s_\pm(z)),\\
+ A_\pm(z)&=\sum_{n\le N}\exp\{t\log^2n/4-w_\pm(z)\log n\}.
+\end{align*}
+Choose the analytic logarithms $\mathcal L_\pm(z)=\log M_t(s_\pm(z))$
+given by the displayed formulas, and put
+\begin{gather*}
+ J=\frac{\mathcal L_++\mathcal L_-}{2},\quad
+ \Theta=\frac{\mathcal L_+-\mathcal L_-}{2\ii},\quad
+ G=e^J,\quad P=e^{\ii\Theta},\\
+ u=H_t/G,\quad V=PA_++P^{-1}A_-,\quad r=u-V.
+\end{gather*}
+
+\begin{theorem}[Uniform physical remainder]\label{thm:remainder}
+All these functions are holomorphic on a neighbourhood of the closed
+disk.  The functions $G,\Theta,u,V,r$ are real-type, and $G(x)>0$.
+Uniformly for every indicated $t,x$, including every natural-index wall,
+\[
+ |r(x)|<\frac{101}{10^8},\qquad |r'(x)|<\frac{71}{10^7}.
+\]
+At the centre write $w=w_+(x)=\sigma+\ii\tau$ and
+\[
+ a_n=e^{t\log^2n/4-\sigma\log n},\qquad
+ \ell=4\Theta'(x).
+\]
+For every unit multiplicative character $\chi$, define
+\begin{align*}
+ A_\chi&=\sum_{n\le N}a_n\chi(n),&
+ L_\chi&=\sum_{n\le N}a_n\log n\,\chi(n),\\
+ B_\chi&=\ell A_\chi+4\ii w'(x)L_\chi,&
+ S_\chi&=\ell A_\chi-2L_\chi.
+\end{align*}
+Then
+\[
+ |B_\chi-S_\chi|<\frac1{250000000000}.
+\]
+The theorem gives a real-gauge derivative, not a bound on the derivative
+of $H_t/M_t(s_-)$.
+\end{theorem}
+
+\begin{corollary}[Physical real-jet transfer and Hermitian admission]\label{cor:admission}
+Assume in addition $X\le x\le W_g$.  Form the complete prime polynomial
+\[
+ F(\boldsymbol z)=\sum_{n\le N}a_n\prod_{p\mid n}z_p^{v_p(n)}.
+\]
+Suppose $F$ is nonzero on the closed unit polydisc and its modulus on the
+distinguished torus is at least $1/790$. At the physical character
+$\chi(n)=n^{-\ii\tau}$ put
+\[
+ A_{\rm true}=A_\chi+\frac r{2P},\qquad
+ B_{\rm true}=B_\chi-\frac{2\ii r'}P.
+\]
+Then the exact identities
+\[
+ u=2\Rea(PA_{\rm true}),\qquad
+ u'=-\tfrac12\Ima(PB_{\rm true})
+\]
+hold, including the carrier-phase derivative. The error allowances are
+\[
+ |A_{\rm true}-A_\chi|<\frac{101}{200000000},\qquad
+ |B_{\rm true}-S_\chi|<\frac{142}{10000000}
+                           +\frac1{250000000000}.
+\]
+After paying both errors and their product, the Hermitian form satisfies
+\[
+ \Rea(\overline{A_{\rm true}}B_{\rm true})>
+ \frac{107199260708819659}{312050000000000000000000}
+ >\frac3{10^7}.
+\]
+Consequently $(H_t(x),H_t'(x))\ne(0,0)$. The proof below derives the
+remainder bounds on the whole unbounded domain and then proves this
+finite-domain reserve using the complete support and the centred moment.
+\end{corollary}
+
+\subsection{Elementary endpoint information and arithmetic certificate}
+
+The proof uses only $3<\pi<22/7$ and the following strict bounds:
+\begin{equation}\label{eq:endpoints}
+ \frac{2689}{100}<\log\frac{U}{4\pi}<27,\quad
+ \log X<30,\quad \log W_g<33,\quad
+ \log\frac{W_g}{4\pi}<30.
+\end{equation}
+These are comfortably coarse inequalities, not rounded evaluations used
+as exact inputs.  The attached checker proves them by comparing rational
+numbers with rigorous brackets for exponentials.  Specifically, for
+$q\ge0$ and $q<130$, put
+\[
+ E_{128}(q)=\sum_{j=0}^{128}\frac{q^j}{j!}.
+\]
+The exact positive-series and ratio estimates give
+\begin{equation}\label{eq:expseries}
+ E_{128}(q)\le e^q\le E_{128}(q)+
+ \frac{q^{129}}{129!}\frac1{1-q/130}.
+\end{equation}
+Every comparison below reduces to rational arithmetic using this formula
+or $e^q\le(1-q)^{-1}$ for $0\le q<1$.
+There is no floating-point rounding assumption in the checker.
+
+For all $v\ge U$ write $h_0=10^{-5}$, $\epsilon=10^{-12}$ and
+\begin{align*}
+ q(v)&=v/(4\pi),\qquad L(v)=\log q(v),\\
+ \delta(v)&=\frac T2(v^{-2}+8v^{-4}),\\
+ p(v)&=\frac12+a_g\left(\frac{L(v)}8-\frac{h_0}4\right)-\delta(v),\\
+ Z(v)&=\frac{T^2L(v)^2}{16}+\frac{313}{500},\qquad
+ A(v)=\frac{420Z(v)}v,\\
+ g(v)&=\exp\{-L(v)/4-a_gL(v)^2/16\},\\
+ \rho(v)&=\frac{TL(v)/4+1}{v-6},\\
+ J_C(v)&=\frac{93/25}{\sqrt{q(v)}-9/8}
+ +\frac{3\sqrt{L(v)^2+(\pi/2)^2}+261/25}{v-12}.
+\end{align*}
+All relevant denominators are positive.  Put $U_0=6\cdot10^{12}$,
+so $U>U_0$.  The checker obtains
+\begin{gather}
+ p(U)>\frac{51}{50},\qquad g(U)<\frac{100693}{10^{11}},\notag\\
+ A(U)<A_*:=\frac{420}{U_0}\left(\frac{T^2 27^2}{16}+\frac{313}{500}\right),
+ \label{eq:majorantcaps}\\
+ \rho(U)<10^{-12},\qquad J_C(U)<10^{-5}.
+ \label{eq:smallcaps}
+\end{gather}
+For the Gaussian estimate the exponent used is exactly
+\[
+ \frac{2689/100}{4}+\frac{a_g(2689/100)^2}{16}
+ =\frac{690430329}{50000000}.
+\]
+In particular, the claimed inequality for $g(U)$ follows from the finite
+rational lower bound $E_{128}(690430329/50000000)>10^{11}/100693$.
+
+The monotonicities needed to extend these endpoint bounds to infinity
+are explicit.  One has
+$p'=a_g/(8v)+T/v^3+16T/v^5>0$.
+The logarithmic derivatives of $A,g,(L+\epsilon)A,(L+\epsilon)g$,
+with respect to $\log v$, are bounded above respectively by
+\[
+ \frac2L-1,\quad -\frac14-\frac{a_gL}8,\quad
+ \frac1{L+\epsilon}+\frac2L-1,\quad
+ \frac1{L+\epsilon}-\frac14-\frac{a_gL}8.
+\]
+They are negative throughout $v\ge U$.
+Likewise $\rho$, $Z/(v-333/50)$ and $\log v/(v-6)$ decrease there.
+For the second term of $J_C$, its numerator has derivative at most $3/v$
+and is greater than $3$, proving that term decreases; its first term
+plainly decreases.  Each $v^{-j}\log v$ used below decreases once
+$\log v>1/j$.  These facts establish uniformity, not merely a finite
+collection of endpoint samples.
+
+\subsection{Analytic branches and identification of the published model}
+
+By \eqref{eq:endpoints}, $R_x<1/2$.  On a neighbourhood of the disk,
+$1/4<\Rea s_\pm<3/4$, and the imaginary parts of $s_\pm$ have opposite
+signs and magnitude greater than $(X-1)/2$.
+Thus none of $s_\pm$, $s_\pm-1$ or their logarithm arguments touches a
+branch cut or zero.  The displayed logarithms give genuine analytic
+branches.  Conjugate reflection interchanges $\mathcal L_+$ and
+$\mathcal L_-$, and interchanges $A_+$ and $A_-$.  Therefore $G$ and
+$\Theta$ are real-type, $G(x)=|M_t(s_+(x))|>0$, and $u,V,r$ are
+real-type.  In particular $G$ is an analytic square root; it is not an
+off-axis absolute value.
+
+Write $z=v+\ii y$ in the upper half disk.  Then $0\le y<1/2$ and
+$v\ge U$.  In Polymath Theorem 1.3 the elementary denominator is
+$M_t(s_-)$, its exponent $s_*$ is $w_-$, and
+$\gamma=M_t(s_+)/M_t(s_-)=P^2$.  With the paper's $\kappa$ one has
+exactly
+\[
+ \overline{w_-}+\kappa-y=w_+.
+\]
+Consequently the published two chiral sums, at the local natural index
+$k=\lfloor\sqrt{q(v)+t/16}\rfloor$, are exactly
+$A_{-,k}+\gamma A_{+,k}$ in the present notation.  They are not an
+approximation to some differently phased model.
+
+Let
+\[
+ R_N(z)=\frac{H_t(z)}{M_t(s_-(z))}-A_-(z)-\gamma(z)A_+(z).
+\]
+Since $M_t(s_-)=G/P$, the exact identity is $R_N=Pr$.
+
+\subsection{Complete natural-index error, with no truncated coefficient tail}
+
+The natural index satisfies $k^2\le q+T/16<q^2$ and $k\le\sqrt v$.
+Also
+\[
+ \log k\le\frac L2+\frac12\log(1+T/(16q))
+ <\frac L2+h_0.
+\]
+All the inequalities follow from $q>U_0/16$, and persist for larger $v$.
+For every $1\le n\le k$, therefore,
+$|\log(q/n^2)|\le L$.
+
+The saddle bound in Polymath Theorem 1.3 gives
+\[
+ \Rea w_-\ge\frac{1+y}{2}+\frac t4L-\delta(v).
+\]
+More precisely, the correction is the positive-part term in
+Polymath's Theorem~1.3, equation~(21):
+$(1-3y+4y(1+y)/v^2)_+\le 1+8/v^2$ on $0\le y\le1/2$.
+This signed one-sided estimate, rather than the coarser two-sided
+$5/v^2$ estimate used later for prefactor integration, is responsible
+for the sharper $\delta(v)$ here.
+It follows, for every coefficient in the complete sum, that
+\begin{align*}
+ e^{t\log^2 n/4}n^{-\Rea w_-}
+ &\le n^{-(1+y)/2-t(L/8-h_0/4)+\delta(v)}\\
+ &\le n^{-p(v)-y/2}.
+\end{align*}
+Here replacing $t$ by $a_g$ is legitimate because $L/8-h_0/4>0$.
+The important improvement over an earlier, wider-time envelope is
+$p(v)>51/50>1$.  Hence
+\begin{equation}\label{eq:complete-mass}
+ \sum_{n\le k}n^{-p(v)-y/2}
+ \le\sum_{n\ge1}n^{-p(v)}
+ \le1+\int_1^\infty r^{-p(v)}\,dr<51.
+\end{equation}
+This bounds the whole finite model, however large its natural index.
+
+The published bounds for $\gamma$ and $\kappa$ imply
+\[
+ |\gamma| k^{|\kappa|}n^y
+ \le\exp\left\{\frac1{100}+\frac{h_0}{2}
+       +\frac{T\log v}{8(v-6)}\right\}<e^{11/1000}<\frac{1000}{989}.
+\]
+The denominator in Polymath's Theorem~1.3, equation~(23), is
+\emph{common to both summands} in the exponent. In the notation of
+that theorem the error multiplier is bounded by
+\[
+\exp\!\left(\frac{(t^2/16)\log^2(v/(4\pi n^2))+313/500}
+                     {v-333/50}\right)-1.
+\]
+This placement is also consistent with the underlying
+$\varepsilon_{t,n}$ of Polymath's Proposition~6.1,
+equation~(44), where for $s=\sigma+\ii T_s$ one has
+\[
+\varepsilon_{t,n}(s)=
+\exp\!\left(\frac{(t^2/8)|\alpha(s)-\log n|^2+t/4+1/6}
+                         {T_s-3.33}\right)-1.
+\]
+The $e_A,e_B$ summands are defined in equations~(71)--(72) of
+\cite{Polymath2019}. Since $|\log(v/(4\pi n^2))|\le L$ for the
+entire natural-index sum and $t\le T$, the displayed exponent is at most
+$Z(v)/(v-333/50)<1/2$. Using $e^q-1\le 2q$ for
+$0\le q\le1/2$ and $v/(v-333/50)<2$ yields
+$e^q-1<4Z(v)/v$.
+The geometric exponential bound has been retained here rather than 
+replaced by the looser number 2.  Indeed, exactly,
+\[
+ 4\left(1+\frac{1000}{989}\right)51=\frac{405756}{989}<412.
+\]
+Together with \eqref{eq:complete-mass}, this gives the explicit bound
+\begin{equation}\label{eq:AB}
+ e_A+e_B<\frac{412Z(v)}v<A(v).
+\end{equation}
+
+In the published $C$ remainder, $3^y+3^{-y}\le\sqrt3+1/\sqrt3<3$,
+and $k-1/8>\sqrt q-9/8$.  Formula (24) of that theorem therefore gives
+\begin{equation}\label{eq:C}
+ e_{C,0}\le g(v)e^{-yL/4}e^{J_C(v)}
+ <\frac{100001}{100000}g(v)e^{-yL/4}.
+\end{equation}
+For the last step, first apply the monotonicity of $J_C$
+on $[U,\infty)$ established above. Thus $J_C(v)\le J_C(U)$
+for every $v\ge U$; the next numerical bound is imposed only at
+the finite endpoint $U$, not by an invalid claim $L(v)\le28$ at infinity.
+The rational endpoint verification is
+\[
+ J_C(U)\le J_*:=\frac{93/25}{600000-9/8}
+      +\frac{3\cdot28+261/25}{U_0-12},\qquad
+ \frac1{1-J_*}<\frac{100001}{100000}.
+\]
+The checker verifies these endpoint inequalities. Since
+$e^u\le1/(1-u)$ for $0\le u<1$, they imply the
+stated uniform exponential cap. Rounding $J_C(U)$ to $10^{-5}$
+would not by itself give this sharper factor.
+
+\subsection{Every index crossing, including a wall at the centre}
+
+Successive real index walls at fixed $t$ are
+$4\pi(j^2-t/16)$; consecutive walls are separated by
+$4\pi(2j+1)>1$.  The disk has horizontal diameter less than one.
+Thus its local natural index $k$ differs from the frozen centre index
+$N$ by at most one.  If a term changes, its index $n$ is either $k$ or
+$k+1$, and
+\[
+ |n-\sqrt q|<2,\qquad n<\sqrt v.
+\]
+For example, the first inequality follows by comparing first with
+$\sqrt{q+t/16}$; the second follows from $q<v/12$ and $v>U_0$.
+Since $\sqrt q>600000$,
+\[
+ \sqrt q(1-e^{-h_0})>
+ 600000(h_0-h_0^2/2)>2,\qquad
+ \sqrt q(e^{h_0}-1)>600000h_0>2.
+\]
+Consequently $\log n=L/2+e$ with $|e|<h_0$.
+
+Square completion now gives the full first-chirality term bound
+\begin{align*}
+ e^{t\log^2n/4}n^{-\Rea w_-}
+ &\le g(v)e^{-yL/4}
+ \exp\left\{\frac{3h_0}{4}+\frac{Th_0^2}{4}
+                       +\frac1{1000}\right\}.
+\end{align*}
+This uses $\delta(v)\log n\le\delta(v)\log v/2<1/1000$.
+The coefficient $3/4$ is necessary: $(1+y)/2$ can approach $3/4$.
+For either changed index, including $n=k+1$, the ratio of the other
+chirality to this one is at most
+\[
+ |\gamma|n^{y+|\kappa|}
+ \le \exp\left\{\frac1{100}+\frac{h_0}{2}
+                   +\frac{T\log v}{8(v-6)}\right\}<e^{11/1000}.
+\]
+Here $\log n\le L/2+h_0$ controls the $n^y$ factor and
+$n<\sqrt v$ controls $n^{|\kappa|}$. Thus the changed term is
+covered even when it lies just beyond the local natural cutoff.  Thus the sum of both changed terms is less than
+$(21/10)g(v)e^{-yL/4}$; the attached checker verifies this using the
+rational upper bound for each small exponential.
+
+Combining \eqref{eq:AB}--\eqref{eq:C}, throughout the upper half disk
+there is
+\begin{equation}\label{eq:frozen-error}
+ |R_N(v+\ii y)|<A(v)+\frac{310001}{100000}g(v)e^{-yL(v)/4}.
+\end{equation}
+At the real centre, $k=N$ even when the centre is itself a wall.
+There is then no changed term, and
+\begin{equation}\label{eq:center-error}
+ |r(x)|=|R_N(x)|<A(x)+\frac{100001}{100000}g(x).
+\end{equation}
+No derivative of a floor function has been taken.
+
+\subsection{An independent two-sided prefactor estimate}
+
+The reciprocal estimate is derived directly from the elementary
+prefactor, rather than reversing a one-sided bound on $|\gamma|$.
+For $s=\sigma+\ii v/2$, $1/4\le\sigma\le3/4$, the explicit formula
+for $\alpha$ gives
+\begin{align}
+ |\Rea\alpha(s)-L/2|&<5/v^2,\label{eq:alpha-real}\\
+ |\alpha(s)|&<L/2+1+4/v,\label{eq:alpha-abs}\\
+ |\alpha'(s)|&\le1/v+6/v^2<1/(v-6).
+ \label{eq:alpha-prime}
+\end{align}
+For \eqref{eq:alpha-real}, bound the three real terms by
+$[\sigma^2+2\sigma+4(1-\sigma)]/v^2<5/v^2$.
+For \eqref{eq:alpha-abs}, use
+$\tfrac12|\Log(s/(2\pi))|
+\le L/2+\sigma^2/v^2+\pi/4$ and the rational terms bounded by $3/v$.
+Finally differentiate $\alpha$ explicitly to get
+$\alpha'=-1/(2s^2)-1/(s-1)^2+1/(2s)$.
+
+Since
+\[
+ \frac{\partial}{\partial\sigma}\log|M_t(s)|
+ =\Rea\{\alpha(s)+t\alpha(s)\alpha'(s)/2\},
+\]
+the preceding inequalities imply
+\begin{equation}\label{eq:prefactor-two-sided}
+ \left|\frac{\partial}{\partial\sigma}\log|M_t(s)|-L/2\right|
+ <\rho(v).
+\end{equation}
+Indeed, after multiplication by $v-6$, the non-$L$ terms are at most
+$T/2+(2T+5)/v<1$.  Integrating
+\eqref{eq:prefactor-two-sided} from $(1-y)/2$ to $(1+y)/2$ and using
+conjugation yields
+\[
+ \log|\gamma|=-y(L/2+\eta),\qquad |\eta|\le\rho(v).
+\]
+This is an absolute two-sided error.  Consequently
+\begin{equation}\label{eq:reciprocal}
+ |P|^{-1}=|\gamma|^{-1/2}
+ \le e^{yL/4+y\rho(v)/2}.
+\end{equation}
+
+\subsection{Balanced Cauchy estimate and uniform error constants}
+
+On the disk, $y\le R_x$, $v\le x+R_x<x+1/2$ and $L_x>2689/100$.
+Thus
+\[
+ yL(v)/4<3+1/U_0,\qquad e^{yL(v)/4}<21.
+\]
+Also $y\rho(v)/2<\rho(U)/4$ and
+$e^{y\rho(v)/2}<1001/1000$.
+Multiplying \eqref{eq:frozen-error} by \eqref{eq:reciprocal} cancels
+the Gaussian's entire vertical damping factor, giving
+\[
+ |r(v+\ii y)|<\frac{1001}{1000}
+ \left(21A(v)+\frac{310001}{100000}g(v)\right).
+\]
+Real-type reflection gives exactly the same bound in the lower half;
+there is no second exponential loss.
+
+Put $u_0=x-1$.  Since $v>u_0\ge U$ and $A,g$ decrease,
+Cauchy's estimate on the radius-$R_x$ circle gives
+\begin{align*}
+ |r'(x)|
+ &<\frac{L_x}{12}\frac{1001}{1000}
+       \left(21A(u_0)+\frac{310001}{100000}g(u_0)\right)\\
+ &<\frac{L(u_0)+\epsilon}{12}\frac{1001}{1000}
+       \left(21A(u_0)+\frac{310001}{100000}g(u_0)\right).
+\end{align*}
+Here $L_x-L(u_0)=\log(1+1/u_0)<1/u_0<\epsilon$.
+The product monotonicities already proved reduce this to $u_0=U$.
+Using \eqref{eq:majorantcaps}, the resulting entirely rational bounds are
+\begin{align*}
+ |r(x)|&< A_*+\frac{100001}{100000}\frac{100693}{10^{11}}
+       <\frac{101}{10^8},\\
+ |r'(x)|&<\frac{27+10^{-12}}{12}\frac{1001}{1000}
+       \left(21A_*+\frac{310001}{100000}\frac{100693}{10^{11}}\right)
+       <\frac{71}{10^7}.
+\end{align*}
+This proves the value and derivative assertions, including the entire
+unbounded spatial domain.
+
+\subsection{Exact derivative companion and physical lift}
+
+At $s=(1+\ii x)/2$, direct differentiation gives
+\[
+ \Rea\alpha'(s)=\frac{7x^2-5}{(1+x^2)^2},\qquad
+ \Ima\alpha'(s)=-\frac{x(x^2+5)}{(1+x^2)^2}.
+\]
+Therefore
+\[
+ 4|w'(x)-\ii/2|=t|\alpha'(s)|
+ \le T\left(\frac1x+\frac7{x^2}+\frac4{x^3}\right).
+\]
+The real-centre coefficient bound above gives $a_n\le1/n$ for every
+natural $n\le N$.  For completeness, a nonnegative unimodal function
+satisfies its integer-sum upper bound by its integral plus its maximum:
+apply the increasing and decreasing integral comparisons on either
+side of its peak, leaving at most one maximum contribution.  Applied
+to $\log v/v$, whose maximum is $1/e<1/2$, this yields
+\begin{equation}\label{eq:moment}
+ \sum_{n\le N}a_n\log n
+ \le\sum_{n\le N}\frac{\log n}{n}
+ <\frac{\log^2N}{2}+\frac12
+ \le\frac{\log^2x+4}{8}.
+\end{equation}
+It follows for every character that
+\[
+ |B_\chi-S_\chi|
+ <\frac{T(\log^2x+4)}8
+ \left(\frac1x+\frac7{x^2}+\frac4{x^3}\right).
+\]
+Each summand decreases for $x\ge X$, since for $j\ge1$ and $r=\log x$,
+$2r-j(r^2+4)<0$.  At $X$, use $\log X<30$ and $X>U_0$ to obtain the
+rational upper bound
+\[
+ \frac{T(30^2+4)}8
+ \left(\frac1{U_0}+\frac7{U_0^2}+\frac4{U_0^3}\right)
+ <\frac1{250000000000}.
+\]
+
+At the physical character $\chi(n)=n^{-\ii\tau}$, one has
+$A=A_+(x)$ and $A'=-w'L_\chi$, where the centre index remains fixed.
+Writing $\mathcal A(s)=\alpha(s)+t\alpha(s)\alpha'(s)/2$, direct
+differentiation of the two logarithms gives
+\[
+ \Theta'(x)=\tfrac12\Rea\mathcal A((1+\ii x)/2),\qquad
+ \ell=4\Theta'(x).
+\]
+In particular the phase derivative has not been identified with
+$\log(x/(4\pi))/4$ or discarded. It follows exactly that
+\[
+ B=4\Theta'A-4\ii A',\qquad
+ V'= -\frac12\Ima(PB).
+\]
+Because $r,r'$ are real at the centre, the exact lifted coordinates
+\begin{equation}\label{eq:lift}
+ A_{\rm true}=A+\frac r2P^{-1},\qquad
+ B_{\rm true}=B-2\ii r'P^{-1}
+\end{equation}
+satisfy
+\[
+ u=2\Rea(PA_{\rm true}),\qquad
+ u'=-\frac12\Ima(PB_{\rm true}).
+\]
+Differentiating the first correction in \eqref{eq:lift} gives the second:
+the two terms containing $\Theta'r$ cancel exactly.  This also shows why
+the moving carrier phase must be retained.  If $u=u'=0$, the two rotated
+coordinates are respectively purely imaginary and real, so
+\begin{equation}\label{eq:zero-product}
+ \Rea(\overline{A_{\rm true}}B_{\rm true})=0.
+\end{equation}
+Since $G(x)>0$, simultaneous vanishing of $u,u'$ is equivalent to that
+of $H_t,H_t'$.  This completes Theorem~\ref{thm:remainder}.
+
+\subsection{Finite-exterior phase, support and norm conversion}
+
+For $X\le x\le W_g$, write $\alpha(s)=c_\alpha+\ii b_\alpha$ and
+$\alpha'(s)=d_\alpha+\ii e_\alpha$.  Explicitly,
+\[
+ c_\alpha=\frac L2+\frac14\log(1+x^{-2})-\frac1{1+x^2},\qquad
+ b_\alpha=\frac12\arctan x-\frac{3x}{1+x^2},\qquad
+ \ell=2c_\alpha+t(c_\alpha d_\alpha-b_\alpha e_\alpha).
+\]
+The formulas give $c_\alpha,d_\alpha>0$, $-e_\alpha>1/x$, and
+$b_\alpha>\pi/4-7/(2x)>3/4-7/(2x)>0$.
+Using $\log(1+s)>s/(1+s)$ therefore gives
+\[
+ \ell-L>\frac{3a_g}{4x}-\frac{7a_g/2+3/2}{x^2}>0.
+\]
+On the other hand $c_\alpha<L/2+1/(4x^2)$, $b_\alpha<1$, $d_\alpha<7/x^2$ and
+$-e_\alpha<1/x+4/x^3$.  By \eqref{eq:endpoints},
+\[
+ \ell<L+\frac1{2x^2}+T\left[
+ \left(\frac L2+\frac1{4x^2}\right)\frac7{x^2}
+ +\frac1x+\frac4{x^3}\right]<31.
+\]
+Moreover
+\begin{equation}\label{eq:finite-gates}
+ \ell-\log N>L/2-h_0>13.
+\end{equation}
+These inequalities use the natural index, not an independently enlarged
+support cutoff.  They hold throughout the closed time interval ending
+at $1/5$.
+
+
+\paragraph{Coefficient convention.}
+The coefficient drift used in every source, recovery and Euler calculation is
+\[
+ c_{\rm pol}(x)=\frac{c_\alpha}{2}
+ =\frac18\log(1+x^2)-\frac14\log(4\pi)-\frac1{2(1+x^2)},
+ \qquad \sigma=\frac12+t c_{\rm pol}(x).
+\]
+Thus the phase quantity $c_\alpha=\Rea\alpha$ and the coefficient drift
+$c_{\rm pol}$ differ by a factor of two. This notation keeps that exact
+conversion visible at the source-to-physical interface.
+
+\subsubsection{A centred first logarithmic moment}
+
+Put $C=690988$, $H_g=3100000$, $K=128$, and $\kappa=\log32$.
+For the complete natural-index coefficients in the preceding theorem define
+\[
+ M_{32}(t,x)=\sum_{n\le N}a_n(t,x)|\log(n/32)|.
+\]
+
+\begin{theorem}[Uniform centred moment]\label{thm:centred-moment}
+For $98/625\le t\le1/5$ and
+$6000000185827\le x\le120000000000000$, one has
+\[
+ M_{32}(t,x)<\frac{81}{4}.
+\]
+\end{theorem}
+\begin{proof}
+Write $a_0=a_g=98/625$, $T=1/5$, and use the coefficient function
+\[
+ c_{\rm pol}(x)=\frac14\log\frac{\sqrt{1+x^2}}{4\pi}
+              -\frac1{2(1+x^2)}.
+\]
+This is half the real part of $\alpha((1+ix)/2)$, so the coefficient is
+$a_n(t,x)=\exp\{t\log^2n/4-(1/2+tc_{\rm pol}(x))\log n\}$.
+Its spatial derivative satisfies
+\[
+ c_{\rm pol}'(x)=\frac{x}{4(1+x^2)}+\frac{x}{(1+x^2)^2}>0.
+\]
+The two fresh outward wall inequalities
+\[
+ \frac{X}{4\pi}+\frac{a_0}{16}>C^2,
+ \qquad
+ (H_g+1)^2>\frac{W_g}{4\pi}+\frac{T}{16}
+\]
+give $C\le N\le H_g$ on the whole stated rectangle.
+
+Use the exact increasing sequence $n_0=C$ and
+\[
+ n_{j+1}=\min\{H_g,\lfloor101n_j/100\rfloor\},
+\]
+ending on the first occurrence of $H_g$. There are 151 consecutive closed
+index intervals. The program records every integer endpoint. For one such
+interval $[L,U]$, set $x_L=X$ if $L=C$, and otherwise set
+$x_L=4\pi(L^2-T/16)$. When the actual natural index is in $[L,U]$,
+$x\ge x_L$. The checker proves $x_L\ge X$ and
+$\log U<4c_{\rm pol}(x_L)$. Therefore, for every integer $n\le N\le U$,
+\[
+ a_n(t,x)\le
+ \exp\{a_0\log^2n/4-\sigma_L\log n\},
+ \qquad \sigma_L=\frac12+a_0c_{\rm pol}(x_L).
+\]
+Indeed the exponent multiplying $t$ is
+$\log n(\log n/4-c_{\rm pol}(x))\le0$, and $c_{\rm pol}$ increases.
+This coefficientwise comparison also applies to the nonnegative centred
+factor $|\log(n/32)|$.
+
+The first 128 terms are evaluated directly with outward Arb arithmetic.
+At $n=32$ the centred factor is exactly zero. For the remaining terms use
+\[
+ f_L(v)=(\log v-\kappa)
+          e^{a_0\log^2v/4-\sigma_L\log v},\qquad v\ge128.
+\]
+It is positive. The sign of $f_L'(v)$ is the sign of the convex quadratic
+\[
+ g_L(u)=1+(u-\kappa)(a_0u/2-\sigma_L),\qquad u=\log v.
+\]
+The fresh interval gates prove $g_L(\log128)<0$ and
+$g_L(\log U)<0$ on every leaf. A convex function lies below its endpoint
+chord, so $f_L$ is strictly decreasing throughout $[128,U]$. Consequently
+\[
+ M_{32}(t,x)
+ <\sum_{n=1}^{128}|\log(n/32)|
+          e^{a_0\log^2n/4-\sigma_L\log n}
+       +\int_{128}^{U}f_L(v)\,dv.                         \tag{CM1}
+\]
+No coefficient beyond the target natural index is omitted: the upper
+comparison in (CM1) deliberately includes the entire tail through $U$.
+
+The integral is evaluated by an exact antiderivative. Put
+$B=\sigma_L-1$, $u_K=\log128$, $u_U=\log U$, and
+\[
+ E(u)=e^{a_0u^2/4-Bu},\qquad
+ I=\left[
+ \sqrt{\frac\pi{a_0}}e^{-B^2/a_0}
+ \operatorname{erfi}\left(\frac{a_0u/2-B}{\sqrt{a_0}}\right)
+ \right]_{u_K}^{u_U}.
+\]
+Then
+\[
+ \int_{128}^{U}f_L(v)\,dv
+ =\frac2{a_0}\{E(u_U)-E(u_K)+BI\}-\kappa I.              \tag{CM2}
+\]
+Thus no numerical quadrature or sampled derivative sign is used. The
+checker freshly encloses every prefix, endpoint, derivative sign and
+integral at 192 bits. All 151 closed leaves give a strict upper bound
+below $81/4$. The largest leaf expression is enclosed near
+\[
+ 20.2138585952594495933660173183782460923<20.25.
+\]
+The asserted proof gate is the exact rational comparison with $81/4$;
+the displayed decimal is descriptive. The exact consecutive cover includes
+every natural index and both physical endpoints, proving the theorem.
+\end{proof}
+
+The centring reduces the relevant norm without changing the physical
+polynomial or its derivative. In particular, if
+$L_{32,\chi}=L_\chi-(\log32)A_\chi$, then
+\[
+ S_\chi=(\ell-2\log32)A_\chi-2L_{32,\chi},
+ \qquad |L_{32,\chi}|\le M_{32}<81/4.
+\]
+This is a bound for the same exact derivative companion, not a replacement
+of it by a different surrogate.
+
+\begin{lemma}[Weighted support inequality]\label{lem:newton}
+Under the stability premise of Corollary~\ref{cor:admission}, for every
+torus character,
+\[
+ \Rea(\overline{A_\chi}L_\chi)
+ \le\tfrac12\log N\,|A_\chi|^2.
+\]
+\end{lemma}
+\begin{proof}
+Choose positive integers $m_p$ with $m_p/K\to\log p$ as $K\to\infty$,
+and substitute $z_p=\chi(p)z^{m_p}$ into $F$.  The resulting univariate
+polynomial has no zero in the closed unit disk.  For each of its roots
+$\rho$, $|\rho|>1$ implies $\Rea(1/(1-\rho))<1/2$.
+Its logarithmic derivative at $z=1$ consequently has real part at most
+half its degree.  Its degree is at most
+$D_K=\max_{n\le N}\sum_pv_p(n)m_p$ even if leading terms cancel.
+Divide by $K$ and let $K\to\infty$.  The logarithmic derivative tends
+to $L_\chi/A_\chi$, while $D_K/K\to\log N$.
+Multiplication by $|A_\chi|^2$ proves the assertion.
+\end{proof}
+
+Put $r_0=|A_\chi|$ and $S=\ell A_\chi-2L_\chi$.
+Lemma~\ref{lem:newton} and \eqref{eq:finite-gates} give
+$\Rea(\overline{A_\chi}S)>13r_0^2$.
+The exact exponential gates prove $3<\log32<7/2$.
+Since $\ell>L>2689/100$ and $\ell<31$, one has
+$0<\ell-2\log32<25$. Theorem~\ref{thm:centred-moment} therefore gives
+\[
+ |S|\le(\ell-2\log32)r_0+2M_{32}<25r_0+\frac{81}{2}.
+\]
+Theorem~\ref{thm:remainder} and \eqref{eq:lift} give the error caps
+\[
+ p_*:=\frac{101}{200000000},\qquad
+ q_*:=\frac{142}{10000000}+\frac1{250000000000},\qquad
+ |A_{\rm true}-A|<p_*,\quad |B_{\rm true}-S|<q_*.
+\]
+Paying every product error, including the cross term, yields
+\[
+ \Rea(\overline{A_{\rm true}}B_{\rm true})>
+ Q(r_0):=13r_0^2-(25p_*+q_*)r_0-\frac{81}{2}p_*-p_*q_*.
+\]
+Exactly,
+\[
+ Q(1/790)=\frac{107199260708819659}{312050000000000000000000}
+ >\frac3{10^7},\qquad
+ Q'(1/790)=\frac{649470206171}{19750000000000}>0.
+\]
+Since $Q'$ increases, $Q(r)>0$ for all $r\ge1/790$.
+This contradicts \eqref{eq:zero-product} at a physical double zero and
+proves Corollary~\ref{cor:admission}.
+
+\subsection{Uniformity and computational dependencies}
+
+The standard-Python program \texttt{check\_uniform\_gauge\_01568.py}
+passes 45 exact rational gates. It uses the degree-128 positive exponential
+series with a rigorous geometric tail and no transcendental library.
+The separate program \texttt{check\_centred\_moment\_01568.py}
+rebuilds 151 closed index leaves and passes 914 Arb gates, from exact
+integer/rational inputs and an exact erfi antiderivative. Neither program
+loads source arrays or older positive receipts.
+
+The balanced gauge and full crossing argument are explicitly derived above
+from the identified published approximation theorem. The sharpened
+$C$ factor is the actual endpoint exponential bound, and the centred moment
+is a new bound for the unchanged physical derivative companion.
+The all-height remainder caps also lie strictly below the looser tail
+conversion caps $1/400000$ and $1/50000$, respectively.
+
+This proof supplies a stable-model admission theorem over the uniform band
+$98/625\le t\le1/5$ and the finite range stated above. Every proposed
+endpoint still needs its own full source, spatial recovery, complete tail,
+stationary boundary and global assembly. No source Gram certificate or
+new global Newman bound follows from this analytic module alone.

@@ -1,0 +1,115 @@
+{
+  "status": "PASS_ALL_0156821_FINITE_ARITHMETIC_AND_INTERFACES",
+  "lower_time": "156821/1000000",
+  "upper_time": "1/5",
+  "X": 6000000185827,
+  "W": 72382294738709,
+  "gram_source_count": 5,
+  "gram_closed_boxes": [
+    15684,
+    8246,
+    7736,
+    6260,
+    6256
+  ],
+  "total_gram_boxes": 44182,
+  "structural_fourier_frequencies_per_source": 132901,
+  "total_reconstructed_fourier_frequencies": 664505,
+  "spatial_closed_leaves": 56,
+  "spatial_floor": "1/790",
+  "separator_complex_moments": 184,
+  "separator_rectangles": 17385,
+  "separator_model_floor": "[0.01004584443303907545032894614020782929635986783614246343620929200686821139134571699965090605189593208 +/- 3.92e-102]",
+  "separator_physical_floor": "[0.008842837141416669434482723112081057231172944830310757234000357671634169036111995412424276365747469186 +/- 1.60e-79]",
+  "gauge_domain": [
+    "98/625",
+    "1/5"
+  ],
+  "centred_moment_cap": "81/4",
+  "tail_mass_cap": "491/500",
+  "tail_jet_squared_floor": "3/10000",
+  "source_files_unchanged": true,
+  "elapsed_seconds": 514.0998091410002,
+  "transport_interface_status": "PASS_FIVE_SOURCE_TRANSPORT_TAIL_EXACT_BINDINGS_AND_ALL_CLOSED_SEAMS",
+  "five_source_binding_receipts": [
+    {
+      "source": 1,
+      "status": "PASS_FINAL_SOURCE_GRAM_SPATIAL_PARAMETER_AND_WEIGHT_BINDING",
+      "receipt_sha256": "66f9022303fb9da599b8b9e6d0e77370c9bee06556c29c3f8d1007222b4f8540"
+    },
+    {
+      "source": 2,
+      "status": "PASS_FINAL_SOURCE_GRAM_SPATIAL_PARAMETER_AND_WEIGHT_BINDING",
+      "receipt_sha256": "3ccbc758ec146ef71b8d43eb30ff3338c731eb23bdbbf90002b5ef9e62b23237"
+    },
+    {
+      "source": 3,
+      "status": "PASS_FINAL_SOURCE_GRAM_SPATIAL_PARAMETER_AND_WEIGHT_BINDING",
+      "receipt_sha256": "e3703e41da75ea758be610d729ac488bcd227ab2ac306c24c7c1cb27f56f4e1b"
+    },
+    {
+      "source": 4,
+      "status": "PASS_FINAL_SOURCE_GRAM_SPATIAL_PARAMETER_AND_WEIGHT_BINDING",
+      "receipt_sha256": "5839be190915432762bbaa011d3d04cad93462d73e01f88ce25fac2645062340"
+    },
+    {
+      "source": 5,
+      "status": "PASS_FINAL_SOURCE_GRAM_SPATIAL_PARAMETER_AND_WEIGHT_BINDING",
+      "receipt_sha256": "9917da598f7a4b8d8db88481347365ee23a697f58a225797645f24d2fe4b765a"
+    }
+  ],
+  "steps": [
+    {
+      "name": "01_five_gram_sources",
+      "return_code": 0,
+      "seconds": 419.84109093200004,
+      "log": "01_five_gram_sources.log",
+      "log_sha256": "8ac638a4b809392c298ac8241b989e374fb8819c54c9894a78e1e5ac624fc335"
+    },
+    {
+      "name": "02_all_184_separator_moments",
+      "return_code": 0,
+      "seconds": 366.4180777599995,
+      "log": "02_all_184_separator_moments.log",
+      "log_sha256": "220ab83ac452932a3d6212202a4aea4d49b3040ddfae8d8ab64a1c236e43eeee"
+    },
+    {
+      "name": "03_closed_separator_geometry",
+      "return_code": 0,
+      "seconds": 0.6851872890001687,
+      "log": "03_closed_separator_geometry.log",
+      "log_sha256": "5dfebb7541ca618a2b2f53312b64c343ba71bf2499008cd8bbf93d09d8ffa27a"
+    },
+    {
+      "name": "04_exact_uniform_gauge",
+      "return_code": 0,
+      "seconds": 8.054346214999896,
+      "log": "04_exact_uniform_gauge.log",
+      "log_sha256": "19255a01d520105cb457826d6eb4bd71a54e9aa75f5f8631c26ebbff0dc8bc3d"
+    },
+    {
+      "name": "05_centred_moment_192",
+      "return_code": 0,
+      "seconds": 4.347268652000821,
+      "log": "05_centred_moment_192.log",
+      "log_sha256": "34a546249502bc35807004b0c91e37028a8a25717ec79eb1b689b4d31c29af53"
+    },
+    {
+      "name": "05_centred_moment_256",
+      "return_code": 0,
+      "seconds": 0.755098972000269,
+      "log": "05_centred_moment_256.log",
+      "log_sha256": "db83c0637a36e6c1dc8ce94d0077964bba112e29c5fdae6e7c0582e5574a73cd"
+    },
+    {
+      "name": "06_all_transport_tail_and_bindings",
+      "return_code": 0,
+      "seconds": 94.1989999059997,
+      "log": "06_all_transport_tail_and_bindings.log",
+      "log_sha256": "5dd4cb9c543e0c110fc62fd2f97b7b82e1b03f660dcbe6d1f72a198edb6c9c54"
+    }
+  ],
+  "analytic_dependencies": "Complete derivations in proof/proof_manuscript.tex. Numerical success does not replace those proofs.",
+  "external_inputs": "Published Polymath approximation, strip and uniform remote reality; Platt-Trudgian exact finite RH and Lambda <= 1/5.",
+  "independence_scope": "Fresh source reconstruction, separate coverage, selected exact integer control rows, separate spatial and full Euler reconstruction. Shared Arb/FLINT; no second full Fourier convolution or external peer review."
+}

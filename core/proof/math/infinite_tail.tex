@@ -1,0 +1,456 @@
+\section{Uniform exclusion of multiple zeros in the infinite exterior}
+\label{sec:tail}
+
+Throughout this section the constants are exactly
+\[
+ H_*=2400000,\qquad a=\frac{156821}{1000000},\qquad b=\frac15,
+ \qquad W=72382294738709=\lceil4\pi H_*^2\rceil,
+\]
+\[
+ \begin{gathered}
+ \mathcal P=\{2,3,5,7,11,13\},\quad D=30030,\quad K=2391233,\\
+ K_0=K-D=2361203,\quad\epsilon_0=H_*^{-2},\quad U_0=\log H_*.
+ \end{gathered}
+\]
+This section proves real-collision exclusion for every $a\le t\le b$ and $x\ge W$.
+The balanced-gauge theorem is used with its proved actual bounds
+\[
+ |u-V|<v=\frac{101}{10^8},\qquad
+ |u_x-V_x|<d=\frac{71}{10^7}.
+                                                               \tag{ET1}
+\]
+Here $u=H_t/G$ with $G(x)>0$, and $V$ is the two-chiral real model.
+Those bounds hold at all $x\ge X=6000000185827$ on the larger time band
+$[98/625,1/5]$, so they apply on the entire present tail.
+
+\subsection{The natural wall and the exact saddle}
+
+At the point being considered set
+\[
+ N=\left\lfloor\sqrt{x/(4\pi)+t/16}\right\rfloor,\qquad U=\log N.
+\]
+Use the right natural index at an exact wall, and hold that index fixed
+for local spatial differentiation. Define
+\[
+ s=\frac{1+ix}{2},\qquad
+ \alpha(s)=\frac1{2s}+\frac1{s-1}+\frac12\Log\frac{s}{2\pi},
+ \qquad w=s+\frac t2\alpha(s)=\sigma+i\tau.
+\]
+The real part is exactly
+\[
+ \sigma=\frac12+tc_{\rm pol}(x),\qquad
+ c_{\rm pol}(x)=\frac14\log\frac{\sqrt{1+x^2}}{4\pi}
+                         -\frac1{2(1+x^2)}.
+\]
+Put $\bar\sigma(U,t)=1/2+t(U/2-\epsilon_0)$.
+
+For the present domain $x\ge W$, the wall definition gives
+$N\ge H_*$; thus this is the only case. The natural wall implies
+$x\ge4\pi(N^2-t/16)\ge4\pi(N^2-b/16)>N^2$.
+For $z=b/(16N^2)$, the inequality
+$\log(1-z)\ge-z/(1-z)$ gives
+\[
+ \log\frac{x}{4\pi}\ge2U-\frac{b}{16N^2-b}
+                  >2U-\frac1{N^2}\ge2U-\epsilon_0.             \tag{ET2}
+\]
+The rational endpoint gate $b/(16H_*^2-b)<H_*^{-2}$ verifies the strict
+step, and the inequality persists as $N$ increases. Also
+\[
+ c_{\rm pol}(x)\ge\frac14\log\frac{x}{4\pi}-\frac1{2x^2}
+       >\frac U2-\frac{\epsilon_0}{4}-\frac1{2H_*^4}
+       >\frac U2-\epsilon_0,
+\]
+where $1/(4H_*^2)+1/(2H_*^4)<1/H_*^2$ is another exact rational gate.
+Consequently $\sigma\ge\bar\sigma(U,t)$ throughout the tail.
+
+For $b_n(t)=e^{t\log^2n/4}$, define
+\[
+ A_N(w)=\sum_{n\le N}b_n(t)n^{-w},\qquad
+ E(w)=\prod_{p\in\mathcal P}(1-b_p(t)p^{-w}).
+\]
+For square-free $d\mid D$ put
+\[
+ q_d=\frac14\sum_{p\mid d}\log^2p,\qquad
+ \lambda_d(t)=\mu(d)e^{tq_d}.
+\]
+Every represented product in $EA_N$ through $DN$ is retained. For
+$m\le K<N$, its coefficient is the complete convolution
+\[
+ \beta_m(t)=\sum_{d\mid\gcd(m,D)}\lambda_d(t)b_{m/d}(t).
+                                                               \tag{ET3}
+\]
+The constant coefficient is one.  Products above $K$, including those
+above $N$, will be bounded by their complete individual pairs.
+
+\subsection{Positivity and uniform comparison in heat time}
+
+Let the selected primes dividing $m$ be vertices, with labels
+$\ell_p=\log p$, and put
+$R_m=\log(m/\prod_{p\mid\gcd(m,D)}p)\ge0$.
+At time $t$, place independent Poisson arrivals on every pair of
+distinct vertices at rate $\ell_p\ell_q/2$, and on the loop at vertex
+$p$ at rate $R_m\ell_p/2$. An arrival covers its incident vertices.
+For a subset $S$ of vertices, the rate of all edges incident to $S$ is
+\[
+ \frac12\log m\sum_{p\in S}\ell_p
+ -\frac14\left(\sum_{p\in S}\ell_p\right)^2
+ -\frac14\sum_{p\in S}\ell_p^2.
+\]
+Inclusion-exclusion for the event that no vertex remains uncovered
+therefore gives exactly
+\[
+ \beta_m(t)=b_m(t)C_m(t)\ge0,                                  \tag{ET4}
+\]
+where $C_m(t)$ is the probability that all vertices are covered.
+The term $R_m$ retains repeated prime powers and every unselected
+prime factor.  If there are no selected vertices, $C_m=1$. If $m$ is
+itself one selected prime, there is one vertex and no positive-rate
+edge, so $\beta_m=0$ identically.
+
+If there are $k$ vertices and a realised graph covers them, it contains
+a covering subgraph with at most $k$ arrived edges: choose one incident
+arrival for each vertex and discard duplicates.  Thin arrivals
+independently from time $t_2$ to $t_1<t_2$. The chance of retaining those
+chosen arrivals is at least $(t_1/t_2)^k$. Hence
+\[
+ C_m(t_1)\ge(t_1/t_2)^kC_m(t_2),\qquad
+ \frac{C_m'(t)}{C_m(t)}\le\frac{k}{t}
+\]
+where $C_m(t)>0$.  For $m=6$, the single pair edge covers both vertices,
+so the sharper $1/t$ applies.
+
+For $f_U(v)=v(U/2-\epsilon_0-v/4)$ the logarithmic heat derivative of
+the positive head term is at most $k/t-f_U(\log m)$.
+The function $f_{U_0}$ is concave.  Fresh directed endpoint checks give
+\[
+ f_{U_0}(\log m_k)>k/a,\qquad f_{U_0}(\log K)>k/a
+ \quad(k=1,\ldots,6),
+\]
+\[
+ (m_1,m_2,m_3,m_4,m_5,m_6)=(4,10,30,210,2310,30030),\qquad
+ f_{U_0}(\log6)>1/a.                                          \tag{ET5}
+\]
+These are the minimum possible nonzero indices for each $k$, with
+$m=6$ treated separately.  Concavity proves the inequalities throughout
+the respective complete ranges.  They persist for $U\ge U_0$ and
+$t\ge a$, because $f_U$ increases with $U$ and $k/t\le k/a$.
+In the no-vertex case $f_U(\log m)>0$ for $m\ge2$, since
+$\log m\le\log K<U_0$ and $U_0/4>\epsilon_0$.
+Thus every complete nonconstant positive head term
+$\beta_m(t)m^{-\bar\sigma(U,t)}$ decreases with heat time.
+
+For a remaining product pair $(d,n)$, $d\mid D$ and $n\le N$, its
+amplitude at the majorising real part is
+\[
+ e^{tq_d-\bar\sigma(U,t)\log d}
+ e^{t\log^2n/4-\bar\sigma(U,t)\log n}.
+\]
+It also decreases with $t$. Indeed, $q_d\le(\log d)^2/4$ and the
+fresh signs
+\[
+ \log D/4<U_0/2-\epsilon_0,\qquad U_0/4>\epsilon_0              \tag{ET6}
+\]
+make both contributions to its logarithmic heat derivative nonpositive.
+The logarithmic derivative of its $n$-density is at most
+$-1/2+b\epsilon_0<0$. These comparisons include all products $dn>N$.
+
+\subsection{A complete finite head and a continuous complement barrier}
+
+Set
+\[
+ \mathcal H(U)=\sum_{m=2}^K\beta_m(a)m^{-\bar\sigma(U,a)},
+ \qquad \kappa=\frac a2\log K_0,
+\]
+\[
+ C_0=\sum_{2\le m\le K_0}
+ (\kappa-\tfrac a2\log m)\beta_m(a)m^{-\bar\sigma(U_0,a)}\ge0.
+\]
+Differentiating each positive summand gives
+$\mathcal H'\le-\kappa\mathcal H+C_0$: for $m>K_0$ the extra
+coefficient is negative, and for $m\le K_0$ its positive contribution
+decreases as $U$ increases.
+
+For the remaining pairs, $n\ge\lfloor K/d\rfloor+1$.  The decreasing
+density and (ET6) give the uniform upper bound
+\[
+ \mathcal R(U)=\sum_{d\mid D}e^{aq_d-\bar\sigma(U,a)\log d}
+ \int_{\log\lfloor K/d\rfloor}^{U}
+ e^{av^2/4-(\bar\sigma(U,a)-1)v}\,dv.                          \tag{ET7}
+\]
+The lower limit is the logarithm of the floor; replacing it by
+$\log(K/d)$ or its ceiling would not give the stated upper bound.
+Every integral is positive since $K<H_*\le N$.
+For its internal derivative,
+\[
+ \log d+v\ge\log(d\lfloor K/d\rfloor)>\log(K-D)=\log K_0,
+\]
+so the derivative is at most $-\kappa$ times the integrand.
+Its top-boundary forcing is
+\[
+ B(U)=e^{-aU^2/4+U/2+a\epsilon_0U}
+        \sum_{d\mid D}e^{aq_d-\bar\sigma(U,a)\log d}.
+\]
+The independently checked inequality
+$-aU_0/2+1/2+a\epsilon_0<0$ makes each forcing factor decrease for
+$U\ge U_0$.  Thus, for $Z=\mathcal H+\mathcal R$,
+\[
+ Z'\le-\kappa Z+B(U_0)+C_0.                                  \tag{ET8}
+\]
+
+The primary $192$-bit Arb reconstruction sums all $2391233$ prefix
+terms for both required logarithmic moments and all $64$ signed
+divisor contributions.  It evaluates (ET7) by its exact antiderivative:
+writing $B_0=\bar\sigma(U,a)-1$, it is
+\[
+ \frac{\sqrt\pi}{\sqrt a}e^{-B_0^2/a}
+ \operatorname{erfi}\!\left(\frac{av/2-B_0}{\sqrt a}\right).
+\]
+The resulting fresh strict bounds are
+\[
+ Z(U_0)<0.981031775189216<\frac{491}{500},\qquad
+ \frac{B(U_0)+C_0}{\kappa}<0.752526<\frac{491}{500}.
+                                                               \tag{ET9}
+\]
+
+\subsection{An independent reconstruction of the complete Euler arithmetic}
+
+A separate $256$-bit implementation groups by the represented integer
+$m$, rather than by prefix sums, and evaluates
+\[
+ \beta_m(a)m^{-\bar\sigma(U_0,a)}
+ =\sum_{d\mid\gcd(m,D)}\mu(d)
+  \exp\!\left(a\left[q_d+\frac{(\log m-\log d)^2}{4}\right]
+              -\bar\sigma(U_0,a)\log m\right)                 \tag{ET10}
+\]
+for every $2\le m\le K$.  It treats the six selected prime coefficients
+as their exact algebraic zeros.  Every other one of the $2391226$
+complete coefficients is independently enclosed strictly above zero.
+Their full sum and the complete weighted correction are contained in
+the primary enclosures.
+
+The same implementation independently encloses each integral in
+(ET7) by $512$ equal closed panels.  For
+$g(v)=e^{av^2/4-(\bar\sigma-1)v}$ one has
+\[
+ g''(v)=\left[\frac a2+
+        \left(\frac{av}{2}-(\bar\sigma-1)\right)^2\right]g(v)>0.
+\]
+The composite midpoint sum is a lower bound and the composite
+trapezoid sum is an upper bound.  All $32768$ panels are evaluated with
+directed Arb arithmetic.  They enclose the primary erfi value and give
+the independent bound
+$Z(U_0)<0.981031860662434<491/500$.
+The forcing is separately recomputed as the positive six-factor
+product
+\[
+ B(U_0)=e^{-aU_0^2/4+U_0/2+a\epsilon_0U_0}
+       \prod_{p\in\mathcal P}
+           \left(1+e^{a\log^2p/4-\bar\sigma(U_0,a)\log p}\right).
+\]
+Its independent equilibrium is less than $0.752526$.
+These computations use different complete sum groupings and different
+integral bounds, while sharing Arb/FLINT directed arithmetic.
+
+Solving the differential inequality (ET8) gives
+\[
+ Z(U)\le e^{-\kappa(U-U_0)}Z(U_0)
+       +(1-e^{-\kappa(U-U_0)})\frac{B(U_0)+C_0}{\kappa}
+       <m_*:=\frac{491}{500}.                                \tag{ET11}
+\]
+By (ET2)--(ET7), this bounds the entire nonconstant coefficient mass
+of $EA_N$ at the actual real part $\sigma$, uniformly for every
+$a\le t\le b$ and every $N\ge H_*$.  This is a continuum proof on
+the unbounded range.
+
+\subsection{Factor bounds and the actual phase length}
+
+At the adverse corner define
+$q_p=e^{a\log^2p/4-\bar\sigma(U_0,a)\log p}$.
+The fresh computation proves $0<q_p<1$ for all six primes.  Their
+majorising amplitudes decrease with $U$ and $t$, so the corner bounds
+are uniform. With $E=\rho e^{i\phi}$ they imply
+\[
+ \rho\ge\prod_p(1-q_p)>0.472061847298902>\frac{23}{50},\qquad
+ \rho\le\prod_p(1+q_p)<1.82364<\frac{19}{10}.
+                                                               \tag{ET12}
+\]
+In particular $E$ is nonzero and a differentiable phase $\phi$ may be
+chosen locally; its derivative is unambiguous.
+
+At $s=(1+ix)/2$, direct differentiation gives
+\[
+ \Re\alpha'(s)=\frac{7x^2-5}{(1+x^2)^2},\qquad
+ \Im\alpha'(s)=-\frac{x(x^2+5)}{(1+x^2)^2},
+\]
+\[
+ \sigma_x=\frac{tx(x^2+5)}{4(1+x^2)^2},\qquad
+ \tau_x=\frac12+\frac{t(7x^2-5)}{4(1+x^2)^2}.                 \tag{ET13}
+\]
+For $Y=H_*^2$, $x>Y$ implies the exact bounds
+\[
+ 0<\tau_x-1/2\le\frac{7b}{4Y^2}<e_0:=10^{-24},
+\]
+\[
+ |w_x|\le\tau_x+\sigma_x
+ <\frac12+\frac{7b}{4Y^2}+\frac b{4Y}+\frac b{Y^3}
+ <c_0:=\frac{500000000001}{10^{12}}.
+\]
+Since $\phi_x=\Im(E_x/E)$,
+\[
+ |\phi_x|\le c_0\sum_p\frac{q_p\log p}{1-q_p},\qquad
+ |E_x|\le c_0\prod_p(1+q_p)
+                     \sum_p\frac{q_p\log p}{1+q_p}.
+\]
+The actual directed corner bounds give
+\[
+ L_1:=\sum_p\frac{q_p\log p}{1-q_p}
+       <0.896716206645132<\frac9{10},\qquad
+ |E_x|<0.579342126550494<\frac35.                              \tag{ET14}
+\]
+
+Let $\Theta$ be the real phase of $M_t(s)$, so $P=e^{i\Theta}$ and
+$V=2\Re(PA_N)$. Since
+$M_t(s)=M_0(s)e^{t\alpha(s)^2/4}$ and $M_0'/M_0=\alpha$, one has
+\[
+ 4\Theta_x=2\Re\alpha+t\Re(\alpha\alpha')
+           =4c(x)+t\Re(\alpha\alpha').
+\]
+The explicit formulas give
+\[
+ \Im\alpha=\tfrac12\arctan x-\frac{3x}{1+x^2}
+        >\frac34-\frac7{2x}>0,
+ \quad-\Im\alpha'>\frac1x,
+ \quad\Re\alpha>0,\quad\Re\alpha'>0.
+\]
+Also $\log(1+r)\ge r/(1+r)$ for $r\ge0$ gives
+\[
+ 4c(x)-\log(x/(4\pi))
+ =\tfrac12\log(1+x^{-2})-\frac2{1+x^2}>-\frac3{2x^2}.
+\]
+It follows that
+\[
+ 4\Theta_x-\log(x/(4\pi))
+ >\frac{3a}{4x}-\frac{7b/2+3/2}{x^2}>0,                      \tag{ET15}
+\]
+where the final sufficient endpoint gate
+$3aH_*^2/4>7b/2+3/2$ is checked exactly.
+
+Set $\theta=\Theta-\phi$, $h=\theta_x$, and
+$\ell_{\mathrm{actual}}=2h/\tau_x$.
+Equations (ET2), (ET13)--(ET15) give
+\[
+ \ell_{\mathrm{actual}}
+ >\ell_0(U,t):=
+ \frac{2U-\epsilon_0-
+       4c_0\sum_p q_p(U,t)\log p/(1-q_p(U,t))}{1+2e_0},       \tag{ET16}
+\]
+where $q_p(U,t)=e^{t\log^2p/4-\bar\sigma(U,t)\log p}$.
+At the corner the fresh bound is
+\[
+ \ell_0(U_0,a)>27.588526177342325>27,
+ \qquad\ell_0(U_0,a)>U_0+\log D.
+\]
+Each $q_p(U,t)$ decreases with both variables. Therefore
+$\ell_0(U,t)-(U+\log D)$ increases with $t$ and has $U$-derivative
+greater than $2/(1+2e_0)-1>0$.
+Consequently $\ell_{\mathrm{actual}}>\log(DN)$ throughout the tail.
+Since $\tau_x>1/2$, one also has $4h>\ell_{\mathrm{actual}}>27$.
+
+\subsection{The completed-resultant matrix and every represented product}
+
+Define
+\[
+ \mathcal T=\rho V/2-\frac{i}{2h}(\rho V)_x.
+\]
+As $\rho V=2\Re(e^{i\theta}EA_N)$, the constant term of $EA_N$
+contributes exactly $e^{i\theta}$ to $\mathcal T$.
+Consider any other represented term
+$z=e^{i\theta}c_m(t)m^{-w}$, where $c_m(t)$ is independent of $x$
+when $N$ and $t$ are fixed. Its derivative is
+$z_x=(ih-w_x\log m)z$. Thus its two real coordinates in $\mathcal T$
+are obtained from $(\Re z,\Im z)$ by
+\[
+ \begin{pmatrix}
+ 1&0\\2\varepsilon q&1-2q
+ \end{pmatrix},\qquad
+ \varepsilon=\frac{\sigma_x}{\tau_x},\qquad
+ q=\frac{\log m}{\ell_{\mathrm{actual}}}\in[0,1].             \tag{ET17}
+\]
+The interval for $q$ includes every represented $m\le DN$, by (ET16),
+without truncating the completed product back to $N$.
+
+The matrix in (ET17) is a convex combination of the identity and
+$S_\varepsilon=\left(\begin{smallmatrix}1&0\\2\varepsilon&-1\end{smallmatrix}\right)$.
+The larger eigenvalue of $S_\varepsilon^TS_\varepsilon$ is
+$(\sqrt{1+\varepsilon^2}+|\varepsilon|)^2$. Its operator norm is
+therefore $\sqrt{1+\varepsilon^2}+|\varepsilon|$, and convexity of the
+operator norm gives the same bound for (ET17).
+Applying the triangle inequality to the complete nonconstant mass
+in (ET11) proves
+\[
+ |\mathcal T-e^{i\theta}|
+  <m_*(\sqrt{1+\varepsilon^2}+|\varepsilon|).                 \tag{ET18}
+\]
+
+\subsection{Physical real-jet conversion with exact rational reserve}
+
+For the actual real normalisation $u=H_t/G$, define
+\[
+ \mathcal J=\rho u/2-\frac{i}{2h}(\rho_xu+\rho u_x).
+\]
+Since $u,V,u_x,V_x$ are real and $|\rho_x|\le|E_x|$,
+(ET1), (ET12), (ET14) and $4h>27$ give
+\[
+ |\mathcal J-\mathcal T|^2\le
+ D_2:=\left(\frac{19v}{20}\right)^2+
+ \left[\frac2{27}\left(\frac{3v}{5}+\frac{19d}{10}\right)\right]^2
+ =\frac{234549697}{116640000000000000000}.                     \tag{ET19}
+\]
+Equation (ET13) also gives
+\[
+ |\varepsilon|\le\varepsilon_*
+ :=2b\left(\frac1{4Y}+\frac1{Y^3}\right),\qquad
+ \iota:=m_*(\varepsilon_*+\varepsilon_*^2/2).
+\]
+The inequality $\sqrt{1+z^2}\le1+z^2/2$ bounds the excess norm in
+(ET18) by $\iota$. Independent exact rational arithmetic proves
+\[
+ \iota<\frac1{500000},\qquad
+ D_2<\left(\frac1{500000}-\iota\right)^2.
+\]
+Thus the sum of the physical error and completed-product norm inflation
+is below $1/500000$, and
+\[
+ |\mathcal J|>1-\frac{491}{500}-\frac1{500000}
+                    =\frac{8999}{500000}.                    \tag{ET20}
+\]
+Finally the same factor bounds imply
+\[
+ |\mathcal J|
+ \le\left(\frac{19}{20}+\frac2{27}\frac35\right)|u|
+       +\frac2{27}\frac{19}{10}|u_x|
+ =\frac{179}{180}|u|+\frac{19}{135}|u_x|.
+\]
+Cauchy--Schwarz therefore gives the strict physical bound
+\[
+ u^2+u_x^2>
+ \frac{(8999/500000)^2}{(179/180)^2+(19/135)^2}
+ =\frac{59035878729}{183840625000000}>\frac3{10000}.            \tag{ET21}
+\]
+Since $G(x)>0$, $H_t(x)=H'_t(x)=0$ would force $u(x)=u_x(x)=0$,
+contradicting (ET21).
+
+\subsection{The closed outer seam}
+
+For $x_j(t)=4\pi(j^2-t/16)$ the independent $256$-bit seam check proves
+\[
+ W-x_{H_*}(a)>0.2869527460786004>0,
+ \qquad x_{H_*+1}(b)-W>60318591.19442919>0.
+\]
+It separately proves $W-1<4\pi H_*^2<W$, verifying the exact ceiling.
+Hence $N(t,W)=H_*$ for every $a\le t\le b$, and every $x\ge W$
+has natural index at least $H_*$. All bounds above consequently hold
+on the closed physical half-line $x\ge W$.
+The independently certified finite exterior includes $X\le x\le W$,
+so the two domains overlap at $x=W$ with no omitted natural-index cell.
+Evenness gives the corresponding negative exterior $x\le-W$.

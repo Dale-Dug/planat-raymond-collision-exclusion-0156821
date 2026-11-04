@@ -1,0 +1,42 @@
+{
+  "schema": "planat_five_anchor_transport_tail_v1",
+  "heat": "156821/1000000",
+  "upper_heat": "1/5",
+  "X": 6000000185827,
+  "old_support_cutoff": 690988,
+  "tail_start_index": 2400000,
+  "W": 72382294738709,
+  "wall_definition": "ceil(4*pi*2400000^2)",
+  "source_primes": [2, 3, 5, 7],
+  "inverse_smooth_cutoff": 128,
+  "finite_admission_floor": "1/790",
+  "finite_centred_log_moment_cap": "81/4",
+  "finite_logarithmic_centre": 32,
+  "finite_moment_spatial_ceiling": 120000000000000,
+  "gauge_value_cap": "101/100000000",
+  "gauge_derivative_cap": "71/10000000",
+  "gauge_companion_cap": "1/250000000000",
+  "gauge_minimum_heat": "98/625",
+  "recovery_method": "ordinary",
+  "sources": [
+    {"name":"source1","anchor_index":0,"source_x_definition":{"kind":"exact_integer","value":6000000185827},"delta":"4/3125","mixing":"9999/10000","start_index":690988,"stop_index":693000,"expected_leaves":15,"certified_common_margin":"0.001272967812272"},
+    {"name":"source2","anchor_index":693000,"source_x_definition":{"kind":"four_pi_times_L_squared_minus_one_eightieth","L":693000,"formula":"4*pi*(L^2-1/80)"},"delta":"1/200","mixing":"999/1000","start_index":693000,"stop_index":700000,"expected_leaves":5,"certified_common_margin":"0.002111607661648"},
+    {"name":"source3","anchor_index":700000,"source_x_definition":{"kind":"four_pi_times_L_squared_minus_one_eightieth","L":700000,"formula":"4*pi*(L^2-1/80)"},"delta":"9/500","mixing":"99/100","start_index":700000,"stop_index":740000,"expected_leaves":5,"certified_common_margin":"0.001597440849477"},
+    {"name":"source4","anchor_index":740000,"source_x_definition":{"kind":"four_pi_times_L_squared_minus_one_eightieth","L":740000,"formula":"4*pi*(L^2-1/80)"},"delta":"3/50","mixing":"19/20","start_index":740000,"stop_index":900000,"expected_leaves":12,"certified_common_margin":"0.001368843821548"},
+    {"name":"source5","anchor_index":900000,"source_x_definition":{"kind":"four_pi_times_L_squared_minus_one_eightieth","L":900000,"formula":"4*pi*(L^2-1/80)"},"delta":"1/5","mixing":"2/3","start_index":900000,"stop_index":2400000,"expected_leaves":19,"certified_common_margin":"0.002893065121426"}
+  ],
+  "euler_tail": {
+    "primes":[2,3,5,7,11,13],"D":30030,"K":2391233,"K0":2361203,
+    "mass_cap":"491/500","total_physical_debit_cap":"1/500000",
+    "resultant_lower":"8999/500000","jet_squared_lower":"59035878729/183840625000000",
+    "jet_squared_admission":"3/10000"
+  },
+  "external_mathematical_premises": [
+    "The five matching complete closed-torus strong Gram inequalities, with exact-source and all-weight export binding.",
+    "The finite-support forward-heat theorem and ordinary weighted recovery on the complete closed polydisc.",
+    "The uniform balanced-gauge theorem with the three stated caps on heat at least 98/625.",
+    "The centred logarithmic moment theorem and physical admission at 1/790 on X <= x <= 120000000000000.",
+    "The complete-pair Euler positivity, time comparison, differential barrier and physical completed-resultant lemmas."
+  ],
+  "scope": "This module proves exterior arithmetic and exact interfaces; the global de Bruijn-Newman conclusion additionally uses interior exclusion, finite-RH input, a published anchor and the compact descent argument."
+}

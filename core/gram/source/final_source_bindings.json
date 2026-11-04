@@ -1,0 +1,71 @@
+{
+  "heat_t": "156821/1000000",
+  "source_support_cutoff": 690988,
+  "initial_geometry": "inputs/geometry_initial_01590.json",
+  "sources": [
+    {
+      "name": "source1",
+      "delta": "4/3125",
+      "mixing": "9999/10000",
+      "source_x_definition": {
+        "kind": "exact_integer",
+        "value": 6000000185827
+      },
+      "geometry": "inputs/geometry_final_0156821_source1.json",
+      "bisection_chain": "inputs/bisection_chain_0156821_source1.json",
+      "closed_boxes": 15684
+    },
+    {
+      "name": "source2",
+      "delta": "1/200",
+      "mixing": "999/1000",
+      "source_x_definition": {
+        "kind": "four_pi_times_L_squared_minus_one_eightieth",
+        "L": 693000,
+        "formula": "4*pi*(L^2-1/80)"
+      },
+      "geometry": "inputs/geometry_final_0156821_source2.json",
+      "bisection_chain": "inputs/bisection_chain_0156821_source2.json",
+      "closed_boxes": 8246
+    },
+    {
+      "name": "source3",
+      "delta": "9/500",
+      "mixing": "99/100",
+      "source_x_definition": {
+        "kind": "four_pi_times_L_squared_minus_one_eightieth",
+        "L": 700000,
+        "formula": "4*pi*(L^2-1/80)"
+      },
+      "geometry": "inputs/geometry_final_0156821_source3.json",
+      "bisection_chain": "inputs/bisection_chain_0156821_source3.json",
+      "closed_boxes": 7736
+    },
+    {
+      "name": "source4",
+      "delta": "3/50",
+      "mixing": "19/20",
+      "source_x_definition": {
+        "kind": "four_pi_times_L_squared_minus_one_eightieth",
+        "L": 740000,
+        "formula": "4*pi*(L^2-1/80)"
+      },
+      "geometry": "inputs/geometry_final_0156821_source4.json",
+      "bisection_chain": "inputs/bisection_chain_0156821_source4.json",
+      "closed_boxes": 6260
+    },
+    {
+      "name": "source5",
+      "delta": "1/5",
+      "mixing": "2/3",
+      "source_x_definition": {
+        "kind": "four_pi_times_L_squared_minus_one_eightieth",
+        "L": 900000,
+        "formula": "4*pi*(L^2-1/80)"
+      },
+      "geometry": "inputs/geometry_final_0156821_source5.json",
+      "bisection_chain": "inputs/bisection_chain_0156821_source5.json",
+      "closed_boxes": 6256
+    }
+  ]
+}

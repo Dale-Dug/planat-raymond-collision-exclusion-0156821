@@ -1,0 +1,105 @@
+{
+  "status": "AUTHOR_V06_PRESERVED_BYTE_FOR_BYTE",
+  "original_archive": "paper/Planat_Raymond_0156821_v0_6_for_Dale.zip",
+  "original_archive_sha256": "c0a646f3c9f4c519d0b93545be25ea5340d4819d7ff6095840aa65aaa2d766b5",
+  "original_archive_bytes": 1071706,
+  "original_entries": {
+    "Planat_Raymond_0156821_v0_6_article.pdf": {
+      "bytes": 664807,
+      "sha256": "bce9496e0cd05d87b13e6ae3a9c78818fbe7ceb043abd0b8fb21509c1c375529"
+    },
+    "arxiv_source/anc/PROOF_INPUT_BINDINGS.json": {
+      "bytes": 3264,
+      "sha256": "2ead6f5fe2454e1fa25d17cd5768f2eefb94c3e7ce8712dae5066195a1a35992"
+    },
+    "arxiv_source/anc/README_REPRODUCIBILITY.txt": {
+      "bytes": 1883,
+      "sha256": "104328de405d833d39abc85dc7dacc0f57aa8c0afe61021e3ff36c598046a76d"
+    },
+    "arxiv_source/anc/SOURCE_INPUT_HASHES.json": {
+      "bytes": 5048,
+      "sha256": "73ec6868af60896d9b02bacb01871f37f99fe5b0e07a2dd11d692db8550c65e5"
+    },
+    "arxiv_source/anc/TESTED_ENVIRONMENT.json": {
+      "bytes": 417,
+      "sha256": "8e2c0c5f82bc8b7fb45b4c4f7dc961ba296e8abd3f74e695e724d1eacc988c8e"
+    },
+    "arxiv_source/anc/check_centred_moment_01568.py": {
+      "bytes": 4380,
+      "sha256": "c6470667cbf92f7fcd219ff413fc2874dbab3c1f606f645cc4abfad89c50a818"
+    },
+    "arxiv_source/anc/check_uniform_gauge_01568.py": {
+      "bytes": 6439,
+      "sha256": "067f019de7b3b394e24d7457be776c1a31fdf281a2180235930fdc4d87de9138"
+    },
+    "arxiv_source/math/INTERIOR_THEOREM.tex": {
+      "bytes": 10056,
+      "sha256": "3ec89366a76cc57713a206f64e47fe349c59e5021ea2bf9d4d44cea84b30298b"
+    },
+    "arxiv_source/math/PHYSICAL_SEPARATOR_TRANSFER.tex": {
+      "bytes": 9375,
+      "sha256": "d15599463061fd2fa7380d79a052d6668b53a6fd6683df28b581b4202297bd5e"
+    },
+    "arxiv_source/math/balanced_gauge.tex": {
+      "bytes": 27966,
+      "sha256": "5113d4e4bbc23f02dbcda277ef6178e31c22acb5cb8b7b35273b6912c830741d"
+    },
+    "arxiv_source/math/finite_arithmetic.tex": {
+      "bytes": 3866,
+      "sha256": "e3fbf7a4f4257ed59ffac48f96123cb4bbfe8385ed8ee68ae8d7619d9747d735"
+    },
+    "arxiv_source/math/global_descent.tex": {
+      "bytes": 7736,
+      "sha256": "f5c9493c569eec5cfe9b2742155ddb74961137b8d32deb760fa995f8ca1bee51"
+    },
+    "arxiv_source/math/infinite_tail.tex": {
+      "bytes": 16492,
+      "sha256": "c9b260704f60168d80d04262cb0f200a9ab2c5ee9ecc5eadbc113b1ba484b1db"
+    },
+    "arxiv_source/math/multi_anchor_transport.tex": {
+      "bytes": 20726,
+      "sha256": "06b4c80b83f261f10784ead2b8ae4803408ece252bedcb2bc0ba59bb4dbcace9"
+    },
+    "arxiv_source/ms.tex": {
+      "bytes": 21203,
+      "sha256": "adcabefd35d189d6b615a8df9f8fb772052ee988be670bab7aef9c0d11c958e2"
+    },
+    "arxiv_source/references.tex": {
+      "bytes": 5235,
+      "sha256": "a96608a349520828891a2d2dc3aba11bbf4fa75788fdbec4a1f8948594d4ee13"
+    },
+    "CHANGES_v0_5_to_v0_6.md": {
+      "bytes": 1798,
+      "sha256": "6ebbd6eb08eee6fe952e95a061ff84e531caf641310f09507fbe7f89d98252ff"
+    },
+    "README_FOR_DALE_v0_6.md": {
+      "bytes": 1017,
+      "sha256": "2a26115128abcbbf507077f133d03d5475caaadab9b6334899624fdd787ce598"
+    },
+    "v0_4_proof_supplement_unchanged.pdf": {
+      "bytes": 484685,
+      "sha256": "f7fb8523b7e932f85175cb3418d6522409d40b85af37b1c9a2ff15b6837dd05e"
+    }
+  },
+  "byte_identical_copies": {
+    "paper/Planat_Raymond_0156821_v0_6_article.pdf": "Planat_Raymond_0156821_v0_6_article.pdf",
+    "core/proof/anc/PROOF_INPUT_BINDINGS.json": "arxiv_source/anc/PROOF_INPUT_BINDINGS.json",
+    "core/proof/anc/README_REPRODUCIBILITY.txt": "arxiv_source/anc/README_REPRODUCIBILITY.txt",
+    "core/proof/anc/SOURCE_INPUT_HASHES.json": "arxiv_source/anc/SOURCE_INPUT_HASHES.json",
+    "core/proof/anc/TESTED_ENVIRONMENT.json": "arxiv_source/anc/TESTED_ENVIRONMENT.json",
+    "core/proof/anc/check_centred_moment_01568.py": "arxiv_source/anc/check_centred_moment_01568.py",
+    "core/proof/anc/check_uniform_gauge_01568.py": "arxiv_source/anc/check_uniform_gauge_01568.py",
+    "core/proof/math/INTERIOR_THEOREM.tex": "arxiv_source/math/INTERIOR_THEOREM.tex",
+    "core/proof/math/PHYSICAL_SEPARATOR_TRANSFER.tex": "arxiv_source/math/PHYSICAL_SEPARATOR_TRANSFER.tex",
+    "core/proof/math/balanced_gauge.tex": "arxiv_source/math/balanced_gauge.tex",
+    "core/proof/math/finite_arithmetic.tex": "arxiv_source/math/finite_arithmetic.tex",
+    "core/proof/math/global_descent.tex": "arxiv_source/math/global_descent.tex",
+    "core/proof/math/infinite_tail.tex": "arxiv_source/math/infinite_tail.tex",
+    "core/proof/math/multi_anchor_transport.tex": "arxiv_source/math/multi_anchor_transport.tex",
+    "core/proof/ms.tex": "arxiv_source/ms.tex",
+    "core/proof/references.tex": "arxiv_source/references.tex",
+    "supporting_proofs/v0_4_proof_supplement_unchanged.pdf": "v0_4_proof_supplement_unchanged.pdf",
+    "core/proof/proof_manuscript.tex": "arxiv_source/ms.tex"
+  },
+  "source_alias_note": "core/proof/proof_manuscript.tex is an exact byte copy of the original arxiv_source/ms.tex, for the legacy path printed by the unchanged driver. The original name ms.tex and original archive are also preserved. No PDF or TeX has been recompiled or edited."
+}

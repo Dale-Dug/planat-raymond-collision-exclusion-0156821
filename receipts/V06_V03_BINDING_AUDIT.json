@@ -1,0 +1,90 @@
+{
+  "status": "PASS_V06_FROZEN_V03_IDENTITIES_RECORDED_INTERVALS_AND_GEOMETRY",
+  "scope": "Read-only exact audit of v0.6 assertions against frozen v0.3 receipts.\n\nThis validates identities, recorded interval endpoints and geometry. It does\nnot reconstruct the Fourier convolution or independently prove the global\nanalytic theorem. Run the unchanged full scientific replay for those finite\narithmetic reconstructions, and review the analytic manuscript separately.\n",
+  "v03_manifest_entries_checked": 333,
+  "scientific_input_hashes_checked": 44,
+  "unchanged_ancillary_files": [
+    "PROOF_INPUT_BINDINGS.json",
+    "SOURCE_INPUT_HASHES.json",
+    "TESTED_ENVIRONMENT.json",
+    "check_centred_moment_01568.py",
+    "check_uniform_gauge_01568.py"
+  ],
+  "total_assertions": 744681,
+  "sources": [
+    {
+      "source": 1,
+      "boxes": 15684,
+      "structural_frequencies": 132901,
+      "maximum_export_integer_width": 2,
+      "torus_floor_lower": "1012051875265468050411852756226391855538168793577/1000000000000000000000000000000000000000000000000000000",
+      "recovery_leaves": 15,
+      "weakest_leaf": [
+        690988,
+        690995
+      ],
+      "weakest_recovery_lower": "63648390613687128857234995679558608609421346050605697876169044981844095104018778693642129/50000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "source": 2,
+      "boxes": 8246,
+      "structural_frequencies": 132901,
+      "maximum_export_integer_width": 2,
+      "torus_floor_lower": "6454373210859599303021794210601709284868743458643/2500000000000000000000000000000000000000000000000000000",
+      "recovery_leaves": 5,
+      "weakest_leaf": [
+        693000,
+        693875
+      ],
+      "weakest_recovery_lower": "211160766164957791709390148882254552040321293026946882359415731271823580765688477324860937/100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "source": 3,
+      "boxes": 7736,
+      "structural_frequencies": 132901,
+      "maximum_export_integer_width": 2,
+      "torus_floor_lower": "62049605731666881678518741186826985641113599931707/10000000000000000000000000000000000000000000000000000000",
+      "recovery_leaves": 5,
+      "weakest_leaf": [
+        730000,
+        740000
+      ],
+      "weakest_recovery_lower": "79872042473911467259486768056431728391711188292639708912397791735930815606071194551468101/50000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "source": 4,
+      "boxes": 6260,
+      "structural_frequencies": 132901,
+      "maximum_export_integer_width": 2,
+      "torus_floor_lower": "353791846428998104399712954911206918773536459224673/50000000000000000000000000000000000000000000000000000000",
+      "recovery_leaves": 12,
+      "weakest_leaf": [
+        791551,
+        816691
+      ],
+      "weakest_recovery_lower": "68442191077489173564010843885649623774173197586956966309797385991205798844641703914348603/50000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "source": 5,
+      "boxes": 6256,
+      "structural_frequencies": 132901,
+      "maximum_export_integer_width": 2,
+      "torus_floor_lower": "16176935029453736565650291358306088469300707115697/10000000000000000000000000000000000000000000000000000000",
+      "recovery_leaves": 19,
+      "weakest_leaf": [
+        1394929,
+        1495493
+      ],
+      "weakest_recovery_lower": "289306512142711022615825380451280775503679202044353418361756257345565649243311144071308121/100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "total_structural_coefficients": 664505,
+  "total_closed_Gram_boxes": 44182,
+  "total_recovery_leaves": 56,
+  "separator_rectangles": 17385,
+  "separator_seed_count": 10250,
+  "separator_exact_area": "1/5",
+  "extra_strip_rectangles": 732,
+  "wording_correction": "Primary recovery evaluates OR3; the separate 256-bit checker evaluates the algebraically equivalent OR4.",
+  "diagnostic_clarification": "The new numerical Gram-ceiling diagnostic uses the positive root of Q, plus the first [C,C+7] entrant integral, rather than the sufficient main floor 1/790."
+}

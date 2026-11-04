@@ -1,0 +1,15 @@
+The retained successful complete replay was executed on 4 November 2026.
+Its main stages took 514.100 seconds; the full wrapper, four additional
+checks and integrity postflight took 541.971 seconds. The 206-entry complete
+output manifest was rechecked after copying the completed output.
+
+A preceding workspace attempt stopped when three coefficient gzip files
+were truncated on reopening. It did not receive a complete PASS and is not
+used as passing evidence. Its cause was not established. The subsequent
+isolated run passed with the same scientific inputs and thresholds. The
+earlier failure is retained in Dale's existing private review record.
+
+The current handoff preserves that completed execution. It performs only
+file-identity, binding and archive checks; it does not claim another full
+arithmetic execution. Timing, paths and gzip timestamps can vary between
+fresh runs. The fixed distributed bytes are identified by the manifests.

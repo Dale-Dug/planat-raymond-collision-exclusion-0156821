@@ -1,0 +1,7 @@
+Existing rights and source notices are retained. This preparation applies
+no new blanket licence and makes no claim to own third-party material.
+
+The unchanged manuscript carries its own authorship and AI-assistance text.
+The scientific source lineage is identified in SOURCE_ORIGINS.json and in
+the original frozen material. The exact Apache-2.0 licence from the cited
+Mosaic repository is retained in LICENSES/Mosaic-Apache-2.0.txt.

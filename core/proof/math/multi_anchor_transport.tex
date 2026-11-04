@@ -1,0 +1,489 @@
+% Suggested replacement for math/multi_anchor_transport.tex, audit v0.3.
+% Keeps the principal labels of v0.2. Read MOVING_INDEX_AUDIT.md for the
+% precise distinction between fresh arithmetic and archived input enclosures.
+\section{Prime-polynomial stability and certified recovery}\label{sec:source}
+
+The prime-fibre and shared-weight Gram construction is inherited from
+the pinned source constructions \cite{MosaicAssembly}. The finite-exterior argument uses five exact polynomial
+sources, all with the same support cutoff. Set
+\[
+ a=\frac{156821}{1000000},\qquad b=\frac15,\qquad
+ C=690988,\qquad H=2400000,
+\]
+\[
+ X=6000000185827,\qquad W=72382294738709,
+\]
+and define
+\[
+ x_n(t)=4\pi(n^2-t/16),\qquad
+ N(t,x)=\left\lfloor\sqrt{x/(4\pi)+t/16}\right\rfloor.
+\]
+The integer at an exact wall $x=x_n(t)$ is $n$. In all local analytic
+derivatives, the integer selected at the centre is held fixed.
+
+To avoid a factor-of-two ambiguity with the phase calculations, write
+\[
+ c_{\rm pol}(x)=\frac18\log(1+x^2)-\frac14\log(4\pi)
+                  -\frac1{2(1+x^2)}.
+\]
+For the prefactor of the real-gauge theorem this is exactly
+\[
+ c_{\rm pol}(x)=\frac12\Re\alpha((1+\mathrm i x)/2),\qquad
+ \Re w_+(x)=\frac12+t c_{\rm pol}(x).
+\]
+Thus the polynomial coefficients below are precisely the coefficients
+in the physical admission theorem:
+\[
+ a_n(t,x)=\exp\!\left\{\frac t4\log^2n-
+             \left(\frac12+t c_{\rm pol}(x)\right)\log n\right\},
+ \qquad
+ A_{t,x,N}(\boldsymbol z)=\sum_{n\le N}a_n(t,x)\boldsymbol z^{\nu(n)}.
+\]
+Every prime dividing an integer at most $N$ is included among the variables.
+All polydiscs in this section are closed.
+
+The exact source data are
+\[
+\begin{array}{c|c|c|c|c}
+j&Y_j&\delta_j&\vartheta_j&[J_j,J_{j+1}]\\ \hline
+1&X&4/3125&9999/10000&[690988,693000]\\
+2&x_{693000}(b)&1/200&999/1000&[693000,700000]\\
+3&x_{700000}(b)&9/500&99/100&[700000,740000]\\
+4&x_{740000}(b)&3/50&19/20&[740000,900000]\\
+5&x_{900000}(b)&1/5&2/3&[900000,2400000].
+\end{array}                                                    \tag{MA1}
+\]
+The expressions containing $\pi$ are exact. In particular each source is
+$A_{a,Y_j,C}$, even when $N(a,Y_j)>C$. Later sources do not incorporate
+any coefficients with $n>C$ until those coefficients are explicitly paid
+as entrants below. These polynomial anchors do not introduce new physical
+separators or new finite-RH heights.
+
+Write $n=rs$, where $\gcd(r,210)=1$ and $s$ is smooth over
+$\{2,3,5,7\}$. The source decomposition is
+\[
+ A_{a,Y_j,C}=\sum_r \boldsymbol z^{\nu(r)}F_{r,j}(z_2,z_3,z_5,z_7).
+\]
+Put $P_{r,j}=F_{r,j}(1,1,1,1)$ and
+$M_{r,j}=F_{r,j}(-1,-1,-1,-1)$, and adjoin the constant synthetic fibre
+$F_{*,j}=\delta_j$. For $r>1$ and $r=*$, define
+\[
+ v_{r,j}=\sqrt{\vartheta_j(P_{r,j}/P_{1,j})^2+
+                    (1-\vartheta_j)(M_{r,j}/M_{1,j})^2},
+ \quad V_j=v_{*,j}+\sum_{r>1}v_{r,j},\quad w_{r,j}=v_{r,j}/V_j,
+                                                               \tag{MA2}
+\]
+with $P_{*,j}=M_{*,j}=\delta_j$. The exact reconstructions establish
+$P_{1,j},M_{1,j}>0$ and $v_{r,j}>0$. Hence the weights sum to one.
+
+Let $e_{1,j}=1$ and, for each smooth $d\le128$ in increasing order, set
+\[
+ e_{d,j}=-\sum_{q\mid d,\ q<d}e_{q,j}a_{d/q}(a,Y_j),\qquad
+ E_j=\sum_{d\le128,\ d\ {\rm smooth}}e_{d,j}\boldsymbol z^{\nu(d)}.
+\]
+The source certificate is the complete torus inequality
+\[
+ T_j=|E_j|^2\left(|F_{1,j}|^2-\frac{\delta_j^2}{w_{*,j}}
+                         -\sum_{r>1}\frac{|F_{r,j}|^2}{w_{r,j}}\right)>0.
+                                                               \tag{G}
+\]
+Its exact source coordinate, time, cutoff, synthetic amplitude and weights
+must agree with (MA1)--(MA2). The source and recovery files are bound at
+these parameters; positivity from a different source cannot be substituted.
+The certificate data specify the following conservative rational floors:
+\[
+\begin{array}{c|r|c}
+j&\hbox{closed torus boxes}&T_j\hbox{ floor}\\ \hline
+1&15684&1/10^6\\
+2&8246&1/400000\\
+3&7736&31/5000000\\
+4&6260&7/10^6\\
+5&6256&1/625000.
+\end{array}                                                    \tag{MA3}
+\]
+There are 44182 closed boxes and 132901 structural Fourier frequencies
+per source. Exported coefficient intervals have width at most
+$2\cdot2^{-80}$. Each final geometry is obtained from a complete initial
+cover by an exact recorded sequence of closed dyadic bisections.
+
+\begin{proposition}[Necessary Cauchy--Schwarz ceiling for the Gram sources]
+\label{prop:gram-ceiling}
+For a fixed source $j$ suppose that all weights in \textup{(G)} are positive,
+$w_{*,j}+\sum_{r>1}w_{r,j}=1$, and \textup{(G)} is strictly positive
+at the distinguished torus point $(1,1,1,1)$. Put
+$S_j=\sum_{n\le C}a_n(a,Y_j)$ and
+$P_{1,j}=\sum_{\substack{n\le C\\n\;\{2,3,5,7\}\text{-smooth}}}
+a_n(a,Y_j)$. Then necessarily
+\[
+ \boxed{\delta_j < 2P_{1,j}-S_j.}                  \tag{GC}
+\]
+This constraint is independent of the choice of admissible Gram weights.
+\end{proposition}
+\begin{proof}
+At the all-ones point $P_{r,j}=F_{r,j}(1,1,1,1)>0$ and
+$S_j=P_{1,j}+\sum_{r>1}P_{r,j}$. By Cauchy--Schwarz,
+\[
+ \frac{\delta_j^2}{w_{*,j}}+\sum_{r>1}\frac{P_{r,j}^2}{w_{r,j}}
+ \ge \frac{(\delta_j+\sum_{r>1}P_{r,j})^2}
+ {w_{*,j}+\sum_{r>1}w_{r,j}}
+ =(\delta_j+S_j-P_{1,j})^2.
+\]
+Strict positivity of (G) at this point forces its bracket to be
+positive and hence $P_{1,j}>\delta_j+S_j-P_{1,j}$,
+which is (GC).
+\end{proof}
+
+\begin{remark}[Tightness near the lower endpoint]
+\label{rem:gram-edge}
+For source $j=1$, independent high-precision computations from the
+exact coefficient formulas give the \emph{diagnostic} values
+\[
+ P_{1,1}\approx2.325239274751,\qquad
+ S_1\approx4.649173031326,\qquad
+ 2P_{1,1}-S_1\approx0.001305518176,
+\]
+compared with $\delta_1=4/3125=0.00128$.
+Allowing for the first entering-index charge and the physical
+admission threshold gives a required diagnostic ceiling of about
+$0.001262364858$ and roughly $3.4\%$ headroom. Solving the
+corresponding \emph{necessary} four-prime feasibility test at the
+first source suggests a crossing near $t=0.15682042$, only
+approximately $5.8\cdot10^{-7}$ below our chosen endpoint.
+These displayed approximations are independent numerical diagnostics,
+not substitutes for the outward interval enclosures in (MA3),
+and the feasibility crossing is not a lower bound for $\Lambda$.
+Proposition~\ref{prop:gram-ceiling} is an obstruction to this
+fixed Gram family, not to other collision-exclusion constructions.
+Promoting another prime into the smooth fibre may change its ceiling,
+but requires a new full-torus and recovery certificate.
+\end{remark}
+
+\subsection{From the torus bracket to full-polydisc recovery}
+
+\begin{lemma}[Ordinary weighted recovery]\label{lem:ordinary-main}
+Let $F_0,F_r,E$ be finite polynomials in the smooth-prime variables, with
+$F_0(0)=E(0)=1$, and let $r>1$ run over finitely many rough labels.
+Assume $\delta>0$, positive weights $w_*+\sum_{r>1}w_r=1$, and
+\[
+ \|EF_0-1\|_1<1,\qquad
+ |E|^2\left(|F_0|^2-\frac{\delta^2}{w_*}
+                     -\sum_{r>1}\frac{|F_r|^2}{w_r}\right)>0
+ \quad\hbox{on the entire smooth torus}.                    \tag{OR1}
+\]
+The coefficient norm is taken after the complete finite product is formed
+and equal monomials are collected. For $s\ge0$, set
+\[
+ F_{r,s}(z)=F_r(p_1^{-s}z_1,\ldots,p_d^{-s}z_d),\quad
+ h=\frac\delta{\sqrt{w_*}},\quad q(s)=\sum_{r>1}w_rr^{-2s}<1.
+\]
+For every point $z$ of the closed smooth polydisc and independently chosen
+complex numbers $|\zeta_r|\le1$,
+\[
+ \left|F_{0,s}(z)+\sum_{r>1}r^{-s}\zeta_r F_{r,s}(z)\right|
+       >h\sqrt{1-q(s)}=:R(s).                               \tag{OR2}
+\]
+Consequently the full source prime polynomial has modulus greater than
+$\delta$ throughout its closed prime polydisc.
+\end{lemma}
+
+\begin{proof}
+The first premise gives $|EF_0|\ge1-\|EF_0-1\|_1>0$ throughout
+the closed polydisc, so both factors are nonzero there. Compactness also
+gives a neighbourhood on which the denominators below do not vanish.
+The holomorphic vector
+\[
+ \Phi(z)=\left(\frac\delta{\sqrt{w_*}F_0(z)},
+                  \left(\frac{F_r(z)}{\sqrt{w_r}F_0(z)}\right)_{r>1}\right)
+\]
+has Euclidean norm at most some $\kappa<1$ on the compact torus, by
+the second premise. For any fixed unit vector $\eta$, apply scalar maximum
+modulus successively in each variable to $\langle\Phi,\eta\rangle$.
+Taking the supremum in $\eta$ gives $\|\Phi(z)\|\le\kappa<1$
+throughout the closed polydisc.
+
+At the contracted point let $u_r=|F_{r,s}(z)|/\sqrt{w_r}$ and
+$d_r=\sqrt{w_r}r^{-s}$. The vector
+$(\sqrt{1-q(s)},(d_r)_r)$ is a unit vector. Hence
+\[
+ h\sqrt{1-q(s)}+\sum_r d_ru_r
+ \le\sqrt{h^2+\sum_r u_r^2}<|F_{0,s}(z)|.
+\]
+Subtracting the rough envelope proves (OR2). At $s=0$ its right side is
+$h\sqrt{w_*}=\delta$. Actual rough prime monomials are among the
+independent multipliers allowed in (OR2), which proves the full-polydisc
+conclusion.
+\end{proof}
+
+For each current source, all 53 inverse coefficients and all coefficients
+of the product with the 1160-term smooth fibre are retained. Its integer
+support has 3323 elements, including the constant. The complete defect
+is less than $3/1000$. Thus no assertion that a truncated formal inverse
+is itself zero-free is needed.
+
+For the numerical recovery, let $v_r=Vw_r$ and partition all 157939
+nonunit rough labels into 224 bins. In bin $k$ put
+$m_k=\min r$ and $B_k=\sum_{r\ {\rm in\ bin}\ k}v_r$. Then
+\[
+ q(s)\le\widehat q(s)=\frac1V\sum_k B_km_k^{-2s}<1,
+ \qquad \widehat R(s)=h\sqrt{1-\widehat q(s)}\le R(s).       \tag{OR3}
+\]
+Both $R$ and $\widehat R$ are nondecreasing. The equivalent formula
+\[
+ \widehat R(s)^2
+ =\delta^2\left(1+\frac1{v_*}\sum_k B_k(1-m_k^{-2s})\right) \tag{OR4}
+\]
+makes positivity and $\widehat R(0)=\delta$ explicit, and provides an
+independent numerical evaluation without subtracting two nearly equal
+total weights. It follows by substituting $V=v_*+\sum_kB_k$ in (OR3).
+All coefficient and bin uncertainties are enclosed outwards.
+
+\subsection{Forward heat with a fixed finite support}
+
+\begin{lemma}[Preservation of a closed-polydisc modulus]\label{lem:multi-heat}
+Let $P$ be a finite polynomial nonzero on the closed unit polydisc. For
+positive weights $\omega_j$ set
+$D=\max_{\alpha\in\operatorname{supp}P}\omega\cdot\alpha$.
+If $h\ge0$ and $4c\ge D$, then
+\[
+ \min_{\overline{\mathbb D}^{\,d}}
+ \left|\sum_\alpha P_\alpha
+ e^{h((\omega\cdot\alpha)^2/4-c\,\omega\cdot\alpha)}z^\alpha\right|
+ \ge\min_{\overline{\mathbb D}^{\,d}}|P|.                   \tag{MA8}
+\]
+\end{lemma}
+
+\begin{proof}
+First consider $p_h=e^{h(\mathcal D^2/4-c\mathcal D)}p$ in one variable,
+where $\mathcal D=z\partial_z$ and $p$ has degree $n$. Constant
+polynomials are immediate. At a simple nonzero root $r_i$,
+implicit differentiation and the factorisation of $p_h$ give
+\[
+ \frac{d}{dh}\log|r_i|
+ =c-\frac14-\frac12\sum_{j\ne i}\Re\frac{r_i}{r_i-r_j}.
+\]
+If $|r_i|$ is minimal, $v=r_j/r_i$ has $|v|\ge1$ and $v\ne1$;
+the identity
+\[
+ \Re\frac1{1-v}-\frac12=\frac{1-|v|^2}{2|1-v|^2}\le0
+\]
+therefore yields $d\log|r_i|/dh\ge c-n/4\ge0$.
+On an interval of simple roots the minimum of their logarithmic radii is
+locally Lipschitz and has nonnegative derivative almost everywhere, even
+when the identity of the minimum changes. It is consequently nondecreasing.
+
+If the initial roots are distinct, the discriminant is an analytic finite
+exponential sum and is nonzero at $h=0$. It has finitely many zeros on
+each compact real time interval. Root-multiset continuity joins the previous
+conclusion across those collision times. Repeated initial roots are handled
+by approximating them with distinct roots outside a common radius greater
+than one. The constant and leading coefficients stay nonzero at finite
+times. Taking the coefficient limit preserves nonvanishing in the closed
+unit disk because the roots retain that common exterior radius.
+
+Let $m=\min_{|z|\le1}|p(z)|>0$. Apply this stability assertion to
+$p-\lambda$ for every $|\lambda|<m$. Constants are fixed by the
+multiplier, so $p_h$ omits the whole disk $|\lambda|<m$ and
+$|p_h|\ge m$ on the closed unit disk.
+
+For positive integer weights $k_j$ and a fixed polydisc point $z$, apply
+the univariate result to $p(\zeta)=P(z_j\zeta^{k_j})$. Its degree is
+at most $\max k\cdot\alpha$, including any cancellations, and its
+minimum modulus is at least the full-polydisc minimum of $P$.
+Evaluation at $\zeta=1$ gives the desired bound at $z$.
+For rational weights $\omega_j=k_j/Q$, use time $h/Q^2$ and drift $cQ$.
+Finally choose positive rational vectors $\omega^{(m)}\to\omega$, let
+$D_m=\max\omega^{(m)}\cdot\alpha$, and use
+$c_m=c+\max(0,D_m-D)/4$. The corresponding finite coefficient sums
+converge uniformly on the closed polydisc, proving (MA8), including
+the case $4c=D$.
+\end{proof}
+
+\subsection{Closed moving-index gluing}\label{sec:multianchor}\label{sec:twoanchor}
+
+For a finite source ladder let $C=J_1<J_2<\cdots<J_m<H$,
+$J_{m+1}=H$, $Y_1=X$ and $Y_j=x_{J_j}(b)$ for $j\ge2$.
+The four wall inequalities are
+\[
+ x_C(a)<X<x_{C+1}(b),\qquad x_H(a)<W<x_{H+1}(b).             \tag{MA9}
+\]
+They imply $N(t,X)=C$, $N(t,W)=H$ and $C\le N(t,x)\le H$
+for $a\le t\le b$, $X\le x\le W$. They also put all later source
+coordinates strictly between $X$ and $W$.
+
+Cover $[J_j,J_{j+1}]$ by consecutive closed integer-endpoint leaves
+$[L,U]$. On each leaf set
+\[
+ Z_L=\begin{cases}X,&j=1,\ L=C,\\x_{L}(b),&\text{otherwise},\end{cases}
+ \qquad s_L=a\bigl(c_{\rm pol}(Z_L)-c_{\rm pol}(Y_j)\bigr),
+\]
+where in the second line $x_{L}(b)=4\pi(L^2-b/16)$; the symbol $Z_L$
+on the left denotes the leaf's lower spatial coordinate. Define
+\[
+ f_L(v)=\exp\!\left\{\frac a4\log^2v-
+                  \left(\frac12+a c_{\rm pol}(Z_L)\right)\log v\right\},
+ \qquad I_{L,U}=\int_C^U f_L(v)\,dv.                       \tag{MA10}
+\]
+
+\begin{theorem}[Finite-exterior gluing]\label{thm:multi-gluing}
+Assume every source satisfies (OR1) at its exact parameters, and every
+leaf satisfies
+\[
+ \frac a2\log U-\frac12-a c_{\rm pol}(Z_L)<0,\qquad
+ 4c_{\rm pol}(Z_L)>\log U,\qquad
+ \widehat R_j(s_L)-I_{L,U}>\mu>0.                           \tag{MA11}
+\]
+Then
+\[
+ \min_{\overline{\mathbb D}^{\,d_{N(t,x)}}}|A_{t,x,N(t,x)}|>\mu
+ \quad (a\le t\le b,\ X\le x\le W).                       \tag{MA12}
+\]
+\end{theorem}
+
+\begin{proof}
+Fix the target $(t,x)$ and its actual right natural index $N=N(t,x)$.
+Select a source interval containing $N$ and a leaf $[L,U]$ containing
+$N$. Except on the first source's first leaf,
+\[
+ x\ge x_N(t)\ge x_{L}(b)=Z_L\ge Y_j.
+\]
+On that exceptional leaf $x\ge X=Z_L=Y_1$ is a domain hypothesis.
+Also
+\[
+ c_{\rm pol}'(x)=\frac{x}{4(1+x^2)}+\frac{x}{(1+x^2)^2}>0.
+\]
+Thus $s=a(c_{\rm pol}(x)-c_{\rm pol}(Y_j))\ge s_L\ge0$, and
+at the lower time the old coefficients obey the exact identity
+\[
+ a_n(a,x)=a_n(a,Y_j)n^{-s}\quad(n\le C).
+\]
+Ordinary recovery and its monotonicity give the lower bound
+$\widehat R_j(s_L)$ for the complete old-support polynomial, throughout
+the full prime polydisc. Extending this polynomial by unused new prime
+variables does not alter that bound.
+
+Every new coefficient belongs to the single set $C<n\le N$.
+This includes smooth entrants, new rough fibres and coefficients between
+$C$ and the selected source's own natural index. Spatial monotonicity
+gives $a_n(a,x)\le f_L(n)$. Moreover
+\[
+ \frac{d}{dv}\log f_L(v)
+ =\frac{a\log v/2-1/2-a c_{\rm pol}(Z_L)}{v}<0
+ \quad(C\le v\le U)
+\]
+by the first inequality in (MA11). Therefore
+\[
+ \sum_{C<n\le N}a_n(a,x)
+ \le\sum_{n=C+1}^U f_L(n)
+ \le\sum_{n=C+1}^U\int_{n-1}^n f_L(v)\,dv
+ =I_{L,U}.
+\]
+Since every entrant monomial has modulus at most one, reverse triangle
+proves a strict lower bound $\widehat R_j(s_L)-I_{L,U}>\mu$ for
+the full polynomial through the fixed target index $N$ at time $a$.
+
+Keep $x$ and this complete support fixed while increasing the time from
+$a$ to $t$. The multiplier on the $n$th coefficient is exactly
+\[
+ \exp\!\left\{(t-a)\left(\frac14\log^2n-c_{\rm pol}(x)\log n\right)\right\}.
+\]
+Apply Lemma~\ref{lem:multi-heat} with $\omega_p=\log p$. Its weighted
+support degree is $\log N$, and
+$4c_{\rm pol}(x)\ge4c_{\rm pol}(Z_L)>\log U\ge\log N$.
+The minimum modulus is preserved. This proves (MA12).
+The earlier support need not be natural at time $a$: it was deliberately
+enlarged to the target support and all of its entrants were paid before
+heat evolution.
+\end{proof}
+
+\subsubsection{Source handoffs and exact walls}
+
+For a fixed time the natural cell of $N=n$ is
+$[x_n(t),x_{n+1}(t))$. An index leaf $[L,U]$ includes every such
+cell for each integer $L\le n\le U$. Consecutive closed leaves therefore
+overlap on the whole common-index cell, and source intervals
+$[J_{j-1},J_j]$ and $[J_j,J_{j+1}]$ overlap on the whole cell $N=J_j$.
+No argument requires the two source formulae to agree there: each gives
+a lower bound for the same complete target polynomial.
+
+The fixed source coordinate $Y_j=x_{J_j}(b)$ lies to the left of the
+moving lower cell wall when $t<b$. Explicitly,
+\[
+ \frac{Y_j}{4\pi}+\frac t{16}=J_j^2-\frac{b-t}{16},\qquad
+ x_{J_j}(t)-Y_j=\frac\pi4(b-t).
+\]
+Here $0\le(b-t)/16\le43179/16000000<1$, so at $t<b$ the entire
+thin interval $Y_j\le x<x_{J_j}(t)$ has $N=J_j-1$. It is covered
+by the preceding source. At $t=b$, $N(b,Y_j)=J_j$ and either adjacent
+source covers the point. At the moving wall itself the right index is
+$J_j$, already covered. In particular
+$N(a,Y_j)=J_j-1>C$ does not license an uncharged enlargement of the
+source cutoff.
+
+At any other index wall the same reasoning applies: the exact right
+polynomial contains the entering term and has already paid it in the
+sum from $C+1$ to the target index. This is a pointwise polynomial
+statement. To infer a statement about the physical derivative at that
+wall, the separate real-gauge theorem must hold for the frozen right
+index on its local analytic disk, including the crossing remainder.
+No derivative of the floor function is used in either step.
+
+\subsubsection{Current certificate and the physical interface}
+
+The 56 ordinary closed leaves give the following conservative rational
+lower margins:
+\[
+\begin{array}{c|r|c|c}
+j&\hbox{leaves}&\hbox{strict common floor}&\hbox{weakest leaf}\\ \hline
+1&15&0.001272967812272&[690988,690995]\\
+2&5&0.002111607661648&[693000,693875]\\
+3&5&0.001597440849477&[730000,740000]\\
+4&12&0.001368843821548&[791551,816691]\\
+5&19&0.002893065121426&[1394929,1495493].
+\end{array}                                                    \tag{MA13}
+\]
+Each terminating decimal is a strict rational lower bound and exceeds
+$1/790$. No constrained recovery branch is used by this certificate.
+For clarity, the actual whole-leaf acceptance test for every integer
+index leaf $[L,U]$ is the interval inequality
+\[
+ \boxed{
+   \underline{\widehat R_j(s_L)}
+       - \overline{I_{L,U}}>\frac1{790},\qquad
+   \overline{\frac{a\log U}{2}-\frac12-a c_{\rm pol}(Z_L)}<0,
+   \quad \underline{4c_{\rm pol}(Z_L)-\log U}>0.}
+                                                        \tag{RL}
+\]
+Here bars denote the outward upper and lower endpoints of directed
+Arb enclosures, $s_L=a(c_{\rm pol}(Z_L)-c_{\rm pol}(Y_j))$ with
+the stated exceptional first leaf, and $\widehat R_j$ is evaluated
+from the cancellation-reduced formula \textup{(OR4)} with the certified
+$P_{1,j},M_{1,j}$ and all 224 rough-weight bins. The entrant integral
+is the complete integral from $C$ through $U$ below; no integer is
+omitted. The 56 closed leaves, their stored enclosures, the source-bank
+input hashes and an alternative 256-bit reconstruction are listed in
+the reproducibility archive. The inequality is a leaf-wide statement,
+not an evaluation at its centre.
+For $B=1/2+a c_{\rm pol}(Z_L)-1$, the entrant integral is evaluated with
+the exact primitive
+\[
+ \frac{\sqrt\pi}{\sqrt a}e^{-B^2/a}
+ \operatorname{erfi}\!\left(\frac{a\log v/2-B}{\sqrt a}\right).
+\]
+Its derivative is $f_L(v)$; all values are enclosed outwards.
+
+Combining the matching source Gram certificates, the full inverse defects
+and (MA11) yields
+\[
+ |A_{t,x,N(t,x)}|>\frac1{790}
+ \quad\left(\frac{156821}{1000000}\le t\le\frac15,
+                 \ X\le x\le72382294738709\right)            \tag{FE}
+\]
+throughout the closed prime polydisc. This gives both stability and the
+torus modulus premise of Corollary~\ref{cor:admission}. The exact
+coefficient identity at the beginning of this section ensures that the
+same natural-index polynomial enters that corollary. Since
+$a>98/625$ and $W<120000000000000$, its parameter domain contains
+the whole finite exterior, including both endpoints and every index wall.
+The corollary consequently excludes physical multiple real zeros there.
+The stationary separator, interior argument, infinite exterior and global
+strictness argument remain separate components of the global conclusion.

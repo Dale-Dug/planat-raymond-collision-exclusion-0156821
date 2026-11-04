@@ -1,0 +1,49 @@
+{
+  "status": "PASS_DIRECT_ARB_GRAM_CEILING_AND_FEASIBILITY_DIAGNOSTIC",
+  "precision_bits": 256,
+  "python": "3.12.14",
+  "python_flint": "0.9.0",
+  "FLINT": "3.6.0",
+  "checker_sha256": "ba6e75e66b2e776c11364503940afc4de9c91bface156a32bdf4d0f10e97c851",
+  "X": 6000000185827,
+  "C": 690988,
+  "smooth_primes": [
+    2,
+    3,
+    5,
+    7
+  ],
+  "smooth_count": 1160,
+  "heat": "156821/1000000",
+  "synthetic_amplitude": "4/3125",
+  "P1": "[2.325239274750993065934064491746859190395013134125331614365086369197021390289121745302584428447314491 +/- 4.02e-74]",
+  "S": "[4.649173031326138198312940640693821333698215475295651426301823825667394361895964669060298199258508618 +/- 4.08e-71]",
+  "ceiling_direct_signed_sum": "[0.001305518175847933555188342799897047091810792955011802428348912726648396253753439492667701263364063655 +/- 4.17e-72]",
+  "ceiling_formula_check": "[0.001305518175847933555188342799897047091810792955011802428348912726648418682278821544870657636120363592 +/- 4.09e-71]",
+  "Hermitian_Q_positive_root": "[0.001255332670432199830275562433815204659163052362276200532718227259614540856811345746485745441779165094 +/- 1.05e-79]",
+  "first_leaf": [
+    690988,
+    690995
+  ],
+  "entrant_integral": "[7.032187726257422855300086408827827811573078987841320011040534713851038203199824417798920515414486131e-6 +/- 2.26e-75]",
+  "required_ceiling_using_Q_root": "[0.001262364858158457253130862520224032486974625441264041852729267794328391895014544977904910055577648211 +/- 2.26e-75]",
+  "relative_headroom_percent": "[3.418450490805687440176752712064595005221532765585730334930213857653632502891495816194429080235666569 +/- 3.31e-67]",
+  "printed_rounding_checks": {
+    "P1": "2.325239274751",
+    "S": "4.649173031326",
+    "ceiling": "0.001305518176",
+    "required_ceiling": "0.001262364858"
+  },
+  "feasibility_comparison_definition": "F(t)=2*P1(t)-S(t)-I_[C,C+7](t)-positive_root(Q)",
+  "feasibility_root_bracket": [
+    "156820421521/1000000000000",
+    "78410210761/500000000000"
+  ],
+  "left_F_strictly_negative": "[-2.679735602381666709116334812420874285429074313094932706567214535132206404873481168337912546566397424e-11 +/- 4.17e-72]",
+  "right_F_strictly_positive": "[4.780156912664034261686770079223145328580810176759346869712679727610745772535496465780032032969877338e-11 +/- 4.17e-72]",
+  "ceiling_derivative_on_bracket": "[74.59860730195841927026370691370772278668415593504172862825488213863014412912260841910917011806036763 +/- 1.94e-9]",
+  "entrant_time_derivative_strictly_negative": true,
+  "scope": "Direct Arb check of the v0.6 four-prime Gram-ceiling diagnostic.\n\nRebuilds P1, S and 2*P1-S from all 690988 exact source coefficients.\nThe feasibility comparison uses the positive root of the published Q\nperturbation polynomial plus the first [C,C+7] entrant integral. It is\nnot a complete Gram certificate, a new Newman bound, or a limit applying\nto different source supports, primes or analytic admission estimates.\n",
+  "interpretation": "The signed endpoints and monotonicity certify a unique root of this scalar diagnostic in the stated bracket. This comparison permits changing delta and uses this specific first-leaf debit and sufficient Hermitian Q budget. It does not certify a lower endpoint or establish a universal obstruction to other transfer estimates.",
+  "elapsed_seconds": 9.758621967999716
+}

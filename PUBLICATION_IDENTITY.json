@@ -1,0 +1,12 @@
+{
+  "status": "PREPARED_NOT_PUBLISHED",
+  "proposed_repository": "Dale-Dug/planat-raymond-collision-exclusion-0156821",
+  "proposed_computational_tag": "certificates-0156821-v1",
+  "public_repository_url": null,
+  "public_commit_sha": null,
+  "public_release_url": null,
+  "paper_version": "Michel supplied v0.6, unchanged",
+  "paper_sha256": "bce9496e0cd05d87b13e6ae3a9c78818fbe7ceb043abd0b8fb21509c1c375529",
+  "original_v06_archive_sha256": "c0a646f3c9f4c519d0b93545be25ea5340d4819d7ff6095840aa65aaa2d766b5",
+  "identity_policy": "Public coordinates and outer asset hashes are recorded in a separate handoff after publication. Do not modify the frozen paper or archive to insert their own hashes."
+}
