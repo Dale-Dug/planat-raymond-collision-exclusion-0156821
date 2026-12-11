@@ -1,5 +1,7 @@
 # Planat–Raymond 0.156821 reproducibility material
 
+> **Historical method archive.** Following [Alpöge’s Lean-verified Riemann Hypothesis proof](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/), the classical constant is Λ = 0 (using Λ ≥ 0). This earlier positive bound is preserved for its method and reproducibility materials, not as the current best bound.
+
 Prepared 4 November 2026 in response to Michel Planat's v0.6 certification
 and repository request. This is a computational deposit, not a new paper edition.
 
@@ -92,9 +94,7 @@ is not written back into the archive, and no archive purports to hash itself.
 Public repository/release coordinates are recorded separately when published,
 so they do not require rewriting Michel's paper or the frozen scientific files.
 
-Proposed repository: Dale-Dug/planat-raymond-collision-exclusion-0156821.
-Proposed computational release tag: certificates-0156821-v1.
-These are publication coordinates to be created, not an asserted live release.
+The published computational archive is available from the [GitHub release `certificates-0156821-v1`](https://github.com/Dale-Dug/planat-raymond-collision-exclusion-0156821/releases/tag/certificates-0156821-v1). For a quick local integrity check, run `python3.12 reproduce.py --verify-only` (standard library only). This does not run the scientific replay.
 
 No private review correspondence, separate research programme, deferred
 exploration or alternative manuscript revision is included. Existing rights
